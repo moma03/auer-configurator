@@ -1,0 +1,78 @@
+name: CI
+
+# deploy.yml only runs on pushes to main, so until now nothing checked a pull
+# request before it was merged — including the ones Dependabot opens. This is
+# what turns a bad version bump into a red X on the PR instead of a broken
+# deploy.
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Type-check, lint, test and build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # For the failure comment below. Runs that Dependabot triggers get a
+      # read-only GITHUB_TOKEN by default, so write access has to be asked for
+      # here or `gh pr comment` fails on exactly the PRs this is meant to catch.
+      pull-requests: write
+    steps:
+      - name: Check out the pull request
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      # GitHub's Actions notifications are tied to watching the repository, and
+      # the docs do not say whether a run Dependabot initiated notifies the repo
+      # owner at all. An @mention does notify reliably: being mentioned makes you
+      # a participant, and participants are notified by default. Only fires for
+      # Dependabot — on your own PRs the red X is already in front of you.
+      - name: Flag a failing dependency bump
+        if: failure() && github.actor == 'dependabot[bot]'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+
+          # Quoted delimiter: the body contains backticks, which an expanding
+          # heredoc would run as command substitution. The link is appended
+          # separately instead, since it has none and needs the URL expanded.
+          cat > dependabot-failure.md <<'EOF'
+          @moma03 **this dependency update does not build.**
+
+          One of `npm run typecheck`, `npm run lint`, `npm test` or `npm run build` failed on
+          this bump, so it is not safe to merge as it stands.
+          EOF
+
+          printf '\n[See the failing run](%s)\n' "$RUN_URL" >> dependabot-failure.md
+          gh pr comment "$PR_NUMBER" --body-file dependabot-failure.md

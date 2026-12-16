@@ -1,0 +1,135 @@
+@import '@fontsource/barlow/latin-400.css';
+@import '@fontsource/barlow/latin-500.css';
+@import '@fontsource/barlow/latin-600.css';
+@import '@fontsource/barlow-semi-condensed/latin-600.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Colours as space-separated channels, so Tailwind can add opacity. */
+:root {
+  color-scheme: light dark;
+  --stage: 230 231 232;
+  --column: 255 255 255;
+  --ink: 23 24 26;
+  --muted: 92 95 100;
+  --rule: 219 221 224;
+  --field: 244 244 245;
+  --edge: 138 141 147;
+  --accent: 200 32 43;
+  --on-accent: 255 255 255;
+  --warn: 160 80 0;
+  --grid: 176 178 182;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --stage: 32 34 37;
+    --column: 23 24 26;
+    --ink: 241 241 239;
+    --muted: 166 168 173;
+    --rule: 52 54 58;
+    --field: 34 36 39;
+    --edge: 122 125 131;
+    --accent: 240 98 106;
+    --on-accent: 23 24 26;
+    --warn: 240 170 80;
+    --grid: 66 69 74;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-column font-sans text-ink antialiased;
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2 {
+    @apply font-display font-semibold;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 2px;
+  }
+
+  input,
+  select,
+  button {
+    font: inherit;
+  }
+
+  /* Number inputs are plain text fields with their own steppers. */
+  input[type='number']::-webkit-inner-spin-button {
+    display: none;
+  }
+
+  summary {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .field-box {
+    @apply min-h-[44px] w-full rounded border border-edge bg-field px-3 text-base text-ink;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded px-3 text-[15px] font-medium leading-tight transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-on-accent hover:brightness-95;
+  }
+
+  .btn-secondary {
+    @apply btn border border-edge bg-transparent text-ink hover:bg-field;
+  }
+
+  /* The slider, drawn by hand so it is 44px tall to touch and matches the accent. */
+  input[type='range'].slider {
+    @apply m-0 h-11 w-full cursor-pointer appearance-none bg-transparent;
+  }
+  input[type='range'].slider::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 2px;
+    background: rgb(var(--rule));
+  }
+  input[type='range'].slider::-moz-range-track {
+    height: 4px;
+    border-radius: 2px;
+    background: rgb(var(--rule));
+  }
+  input[type='range'].slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    margin-top: -9px;
+    border-radius: 50%;
+    border: 0;
+    background: rgb(var(--accent));
+  }
+  input[type='range'].slider::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 0;
+    background: rgb(var(--accent));
+  }
+
+  .stage-label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    @apply font-display text-sm font-semibold text-ink;
+    text-shadow: 0 0 3px rgb(var(--stage)), 0 0 3px rgb(var(--stage));
+  }
+}

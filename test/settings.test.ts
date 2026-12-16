@@ -1,0 +1,84 @@
+import { describe, expect, it } from 'vitest';
+import { DRAWER_LIMITS } from '../src/lib/drawer/plan';
+import { BIN_LIMITS, maxTabLength } from '../src/lib/parts/bin';
+import { parseNumber } from '../src/components/fields/parseNumber';
+import { cloneSettings, DEFAULTS, fromQuery, toQuery, type Settings } from '../src/lib/settings';
+
+const changed = (): Settings => {
+  const s = cloneSettings(DEFAULTS);
+  s.part = 'drawer';
+  s.bin = { unitsX: 3.5, unitsY: 2, height: 41.6, footHoles: false,
+    tab: { enabled: true, labelWidth: 18, span: 'right', length: 30 } };
+  s.drawer = { width: 612.5, depth: 400, play: 2, halfCells: true, alignX: 'left', alignY: 'back',
+    height: 4.4, bed: { width: 180, depth: 180 } };
+  s.stack = { enabled: false, separation: 'interface', gap: 0.25, maxTiles: 8 };
+  s.handle = { unitsX: 2, height: 50, gripDepth: 18, footHoles: false };
+  return s;
+};
+
+describe('settings link', () => {
+  it('leaves the address bar empty for the defaults', () => {
+    expect(toQuery(DEFAULTS)).toBe('');
+    expect(fromQuery('')).toEqual(DEFAULTS);
+  });
+
+  it('writes only what differs', () => {
+    const s = cloneSettings(DEFAULTS);
+    s.bin.unitsX = 3;
+    expect(toQuery(s)).toBe('?bw=3');
+  });
+
+  it('round-trips every setting', () => {
+    const s = changed();
+    expect(fromQuery(toQuery(s))).toEqual(s);
+  });
+
+  it('does not write into the defaults', () => {
+    fromQuery('?bw=5&bf=0');
+    expect(DEFAULTS.bin.unitsX).toBe(2);
+    expect(DEFAULTS.bin.footHoles).toBe(true);
+  });
+
+  it('clamps numbers into their limits and onto their steps', () => {
+    const s = fromQuery('?bw=99&bd=0&bh=1&dw=5&pw=99999&sm=1000&sg=0.33&hw=2.4&dr=3.5');
+    expect(s.bin.unitsX).toBe(BIN_LIMITS.units.max);
+    expect(s.bin.unitsY).toBe(BIN_LIMITS.units.min);
+    expect(s.bin.height).toBe(BIN_LIMITS.height.min);
+    expect(s.drawer.width).toBe(DRAWER_LIMITS.size.min);
+    expect(s.drawer.bed.width).toBe(DRAWER_LIMITS.bed.max);
+    expect(s.stack.maxTiles).toBe(30);
+    expect(s.stack.gap).toBe(0.35);
+    expect(s.handle.unitsX).toBe(2);
+    expect(s.drawer.height).toBe(3.6);
+  });
+
+  it('keeps the tab shorter than the width of the bin', () => {
+    const s = fromQuery('?bw=1&tl=500');
+    expect(s.bin.tab.length).toBe(maxTabLength(1));
+  });
+
+  it('ignores junk and keeps the rest', () => {
+    const s = fromQuery('?part=toaster&bw=abc&bd=&bf=maybe&bs=up&ax=north&zzz=1&bh=Infinity&dh=1&&=&%E0%A4%A');
+    expect(s.part).toBe('bin');
+    expect(s.bin).toEqual(DEFAULTS.bin);
+    expect(s.drawer.alignX).toBe('centre');
+    expect(s.drawer.halfCells).toBe(true);
+  });
+
+  it('accepts a link with or without the question mark', () => {
+    expect(fromQuery('part=handle').part).toBe('handle');
+    expect(fromQuery('?part=handle').part).toBe('handle');
+  });
+});
+
+describe('parseNumber', () => {
+  it('reads both decimal separators', () => {
+    expect(parseNumber('12,5')).toBe(12.5);
+    expect(parseNumber(' 12.5 ')).toBe(12.5);
+    expect(parseNumber('-3')).toBe(-3);
+  });
+
+  it('rejects anything else', () => {
+    for (const text of ['', ' ', 'abc', '1,2,3', '1e5', '--1', '.']) expect(parseNumber(text)).toBeNull();
+  });
+});
