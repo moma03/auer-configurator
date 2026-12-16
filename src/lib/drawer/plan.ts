@@ -24,6 +24,8 @@ export interface DrawerParams {
   alignY: AlignY;
   /** Height of the ribs. */
   height: number;
+  /** Countersunk holes in the corner cells of every tile. */
+  screwMounts: boolean;
   bed: { width: number; depth: number };
 }
 

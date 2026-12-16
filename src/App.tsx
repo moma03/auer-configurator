@@ -1,12 +1,14 @@
 import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useKernel } from './hooks/useKernel';
+import { useNotice } from './hooks/useNotice';
 import { useParts, type DrawerView } from './hooks/useParts';
 import { BinBar } from './components/bars/BinBar';
 import { DrawerBar } from './components/bars/DrawerBar';
 import { HandleBar } from './components/bars/HandleBar';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import { NoticeDialog } from './components/NoticeDialog';
 import { BinPanel } from './components/panels/BinPanel';
 import { DrawerPanel } from './components/panels/DrawerPanel';
 import { HandlePanel } from './components/panels/HandlePanel';
@@ -64,9 +66,11 @@ export default function App() {
 
   const update = (patch: Partial<Settings>) => setSettings((s) => ({ ...s, ...patch }));
   const bed = shown.drawer.bed;
+  const notice = useNotice();
 
   return (
     <div className="wide:flex wide:h-dvh">
+      <NoticeDialog open={notice.open} onClose={notice.close} />
       <div className="sticky top-0 z-20 h-[45dvh] wide:static wide:h-full wide:w-[60%]">
         <Preview
           scene={scene}
@@ -97,7 +101,7 @@ export default function App() {
             )}
           </div>
         </div>
-        <Footer />
+        <Footer onNotice={notice.show} />
         {settings.part === 'bin' && <BinBar bin={shown.bin} mesh={parts.bin} stale={stale} />}
         {settings.part === 'drawer' && <DrawerBar drawer={shown.drawer} stack={shown.stack} plan={parts.plan} disabled={stale} />}
         {settings.part === 'handle' && <HandleBar handle={shown.handle} mesh={parts.handle} stale={stale} />}

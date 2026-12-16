@@ -9,6 +9,11 @@ type Bed = { width: number; depth: number };
 const PRINTERS = [
   { id: 'bambu', bed: { width: 256, depth: 256 } },
   { id: 'a1mini', bed: { width: 180, depth: 180 } },
+  // The H2D and H2C reach further with both nozzles together; a tile is printed with one.
+  { id: 'h2s', bed: { width: 340, depth: 320 } },
+  { id: 'a2l', bed: { width: 330, depth: 320 } },
+  { id: 'h2d', bed: { width: 325, depth: 320 } },
+  { id: 'h2c', bed: { width: 305, depth: 320 } },
   { id: 'mk4', bed: { width: 250, depth: 210 } },
   { id: 'coreone', bed: { width: 250, depth: 220 } },
   { id: 'generic220', bed: { width: 220, depth: 220 } },

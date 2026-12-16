@@ -29,6 +29,31 @@ function openEdges(mesh: PartMesh): number {
 }
 const size = (m: PartMesh) => m.max.map((v, i) => v - m.min[i]);
 
+describe('label tab', () => {
+  it('holds tall labels, as far as the bin is deep enough', () => {
+    expect(labelWidthRange({ unitsX: 1, unitsY: 2, height: 60.4 })?.max).toBe(60);
+    const short = labelWidthRange({ unitsX: 1, unitsY: 1, height: 60.4 })!;
+    expect(short.max).toBeLessThan(45);
+    const solid = (labelWidth: number) => buildBin(bin({ unitsY: 2, tab: tab({ labelWidth }) }));
+    expect(solid(37.5).volume).toBeGreaterThan(solid(24).volume);
+    expect(openEdges(solid(60))).toBe(0);
+  });
+  it('has no underside flatter than prints without supports', () => {
+    const { positions: p, indices } = buildBin(bin({ unitsY: 2, tab: tab({ labelWidth: 30 }) }));
+    const slopes: number[] = [];
+    for (let i = 0; i < indices.length; i += 3) {
+      const [a, b, c] = [0, 1, 2].map((n) => [0, 1, 2].map((axis) => p[3 * indices[i + n] + axis]));
+      const u = b.map((v, n) => v - a[n]);
+      const w = c.map((v, n) => v - a[n]);
+      const normal = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+      const area = Math.hypot(...normal);
+      const low = Math.min(a[2], b[2], c[2]);
+      if (area > 0.01 && low > 10 && normal[2] < 0) slopes.push((Math.asin(-normal[2] / area) * 180) / Math.PI);
+    }
+    expect(Math.max(...slopes)).toBeCloseTo(55, 1);
+  });
+});
+
 describe('bin', () => {
   // Volumes of the reference models, less their engraved logo (docs/dimensions.md).
   it.each([[1, 1, 19854.3], [2, 2, 51330.8], [3, 2, 69501.1]])('%i×%i matches the reference', (x, y, volume) => {

@@ -4,13 +4,16 @@ import {
   BufferGeometry,
   Color,
   DirectionalLight,
+  DoubleSide,
   EdgesGeometry,
   Group,
   HemisphereLight,
   LineBasicMaterial,
   LineSegments,
   Mesh,
+  MeshBasicMaterial,
   MeshStandardMaterial,
+  PlaneGeometry,
   PerspectiveCamera,
   Scene as ThreeScene,
   Box3,
@@ -20,7 +23,7 @@ import {
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { PartMesh } from '../../lib/geometry/kernel';
-import type { Scene } from './types';
+import type { Scene, SceneArea } from './types';
 
 const CREASE = (30 * Math.PI) / 180;
 const FOV = 35;
@@ -79,7 +82,6 @@ export class StageController {
 
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
     this.controls.enableDamping = false;
-    this.controls.maxPolarAngle = Math.PI / 2;
     this.controls.addEventListener('change', () => this.requestRender());
 
     this.observer = new ResizeObserver(() => this.resize());
@@ -176,6 +178,7 @@ export class StageController {
     }
 
     for (const line of scene.lines ?? []) this.addLine(line.points, line.closed ?? false, line.colour);
+    for (const area of scene.areas ?? []) this.addArea(area);
     if (scene.grid) this.addGrid(scene.grid.origin, scene.grid.pitch, scene.grid.colour);
 
     for (const label of scene.labels ?? []) {
@@ -215,6 +218,17 @@ export class StageController {
     for (let i = 0; i + 1 < vertices.length; i++) coords.push(...vertices[i].toArray(), ...vertices[i + 1].toArray());
     this.addSegments(coords, colour);
     vertices.forEach((v) => this.bounds.expandByPoint(v));
+  }
+
+  private addArea({ from, to, z, colour }: SceneArea): void {
+    const geometry = new PlaneGeometry(to[0] - from[0], to[1] - from[1]);
+    const material = new MeshBasicMaterial({
+      color: new Color(colour), transparent: true, opacity: 0.55, depthWrite: false, side: DoubleSide,
+    });
+    this.disposables.push(geometry, material);
+    const plane = new Mesh(geometry, material);
+    plane.position.set((from[0] + to[0]) / 2, (from[1] + to[1]) / 2, z);
+    this.content.add(plane);
   }
 
   private addSegments(coords: number[], colour: string): void {

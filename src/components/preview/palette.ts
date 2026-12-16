@@ -6,6 +6,8 @@ export interface Palette {
   grid: string;
   outline: string;
   interface: string;
+  /** Space no bin can use. */
+  lost: string;
   /** Accent tints for groups of tiles: equal tiles look equal. */
   tints: string[];
 }
@@ -44,6 +46,7 @@ export function usePalette(): Palette {
       grid: hex(channels('--grid')),
       outline: hex(mix(ink, stage, 0.35)),
       interface: hex(mix(ink, stage, 0.25)),
+      lost: hex(channels('--lost')),
       tints: TINTS.map((amount) => hex(mix(accent, grey, amount))),
     };
   }, [dark]);

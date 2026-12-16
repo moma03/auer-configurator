@@ -14,7 +14,7 @@ export interface BinParams {
   footHoles: boolean;
   tab: {
     enabled: boolean;
-    /** Width of the label tape the tab has to hold. */
+    /** Height of the label (or width of the tape) the tab has to hold. */
     labelWidth: number;
     span: TabSpan;
     /** Length along the wall, for every span but `full`. */
@@ -25,12 +25,17 @@ export interface BinParams {
 export const BIN_LIMITS = {
   units: { min: 0.5, max: 8, step: 0.5 },
   height: { min: 14, max: 200 },
-  labelWidth: { min: 6, max: 24 },
+  labelWidth: { min: 6, max: 60 },
   tabLength: { min: 15 },
 } as const;
 
 const TAB = {
   thickness: 1.2,
+  /**
+   * Underside, in degrees from the vertical. Flatter grips better; at 60 and
+   * beyond slicers start adding supports and the layers begin to sag.
+   */
+  overhang: 55,
   /** Label surface beyond the tape, so the tape need not be placed exactly. */
   labelMargin: 1,
   /** Open width that must remain in front of the tab to reach into the bin. */
@@ -120,8 +125,8 @@ export const maxTabLength = (unitsX: number) => Math.floor(unitsX * PITCH - 2 * 
 
 /**
  * Pull tab on the front inside wall. Flat on top for a label; the underside
- * rises from the wall at 45°, so it prints without supports and gives a
- * fingertip something to hook under.
+ * rises from the wall just steeply enough to print without supports, and is
+ * otherwise as flat as possible so that a fingertip can hook under it.
  */
 function pullTab(k: Kernel, p: BinParams, width: number, depth: number): Solid | null {
   const range = labelWidthRange(p);
@@ -133,7 +138,8 @@ function pullTab(k: Kernel, p: BinParams, width: number, depth: number): Solid |
   const tip = wall + label + TAB.labelMargin;
   const top = p.height - BIN.stackOverlap - TAB.drop;
   const under = top - TAB.thickness;
-  const profile: Vec2[] = [[root, top], [root, under - (tip - root)], [tip, under], [tip, top]];
+  const drop = (tip - root) / Math.tan((TAB.overhang * Math.PI) / 180);
+  const profile: Vec2[] = [[root, top], [root, under - drop], [tip, under], [tip, top]];
 
   const full = p.tab.span === 'full';
   const interior = width - 2 * BIN.cavityInsetHigh;

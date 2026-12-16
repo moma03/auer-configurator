@@ -14,6 +14,10 @@
     "size": "Size",
     "feet": "Feet"
   },
+  "field": {
+    "calculateLength": "Calculations work here, e.g. 60.4 + 2 cm",
+    "calculate": "Calculations work here, e.g. 2 + 3"
+  },
   "bin": {
     "width": "Width",
     "depth": "Depth",
@@ -23,13 +27,12 @@
     "height": "Height in mm",
     "heightQuick": "Height in storeys",
     "storey": "{{fraction}} × storey",
-    "heightHint": "Without feet. Two half-storey bins stacked are as high as one full bin.",
     "footHoles": "Foot holes",
-    "footHolesHint": "Four press-in feet lock the bin onto the grid. Original-size bins are 63 mm high including feet. The floor prints flat; the feet are printed separately.",
+    "footHolesHint": "Press-in feet lock the bin onto the grid. They are printed separately.",
     "tab": "Pull tab",
-    "tabHint": "A tab on the front wall for a label and a fingertip. It sits far enough below the rim that bins still stack.",
+    "tabHint": "A tab on the front wall for gripping and for a label. The bins still stack.",
     "tabUnavailable": "No tab possible: the bin is too low or too shallow.",
-    "labelWidth": "Label tape width in mm",
+    "labelWidth": "Label height in mm",
     "position": "Position",
     "span": {
       "full": "Full",
@@ -50,7 +53,7 @@
     "grams": "about {{value}} g"
   },
   "bed": {
-    "warning": "This part is larger than the print bed ({{width}} × {{depth}} mm). Choose your printer under Drawer grid."
+    "warning": "This part is larger than the print bed ({{width}} × {{depth}} mm). The printer can be changed under Drawer grid."
   },
   "drawer": {
     "width": "Inside width in mm",
@@ -72,10 +75,17 @@
     },
     "back": "Back",
     "front": "Front",
+    "mounting": "Mounting",
+    "screwMounts": "Screw holes",
+    "screwMountsHint": "Four holes per tile for 3.5 mm countersunk screws. The heads sit flush below the bins.",
     "printer": "Printer",
     "printers": {
       "bambu": "Bambu Lab P / X / A1 (256 × 256)",
       "a1mini": "Bambu Lab A1 mini (180 × 180)",
+      "h2s": "Bambu Lab H2S (340 × 320)",
+      "a2l": "Bambu Lab A2L (330 × 320)",
+      "h2d": "Bambu Lab H2D (325 × 320)",
+      "h2c": "Bambu Lab H2C (305 × 320)",
       "mk4": "Prusa MK4 (250 × 210)",
       "coreone": "Prusa Core One (250 × 220)",
       "generic220": "220 × 220",
@@ -84,13 +94,13 @@
     "bedWidth": "Bed width in mm",
     "bedDepth": "Bed depth in mm",
     "stack": "Stacked printing",
-    "stackHint": "Prints identical tiles on top of each other in one job; you snap them apart afterwards.",
+    "stackHint": "Identical tiles are printed on top of each other in one job and snapped apart afterwards.",
     "separation": "Separation",
     "separations": {
       "gap": "Empty layer",
       "interface": "Other material"
     },
-    "gapHint": "Set the gap to your layer height, so one layer stays empty. Snap the tiles apart after printing.",
+    "gapHint": "With a gap equal to the layer height, exactly one layer stays empty and the tiles come apart.",
     "interfaceHint": "For example PETG between PLA. A second STL is added to the ZIP: load both as one object with several parts and give the interface the other filament.",
     "gap": "Gap in mm",
     "maxTiles": "Most tiles per print",
@@ -100,16 +110,16 @@
     "ribHeight": "Rib height in mm",
     "result": "Result",
     "cells": "{{x}} × {{y}} cells",
-    "margins": "Leftover space: left {{left}}, right {{right}}, front {{front}}, back {{back}} mm",
+    "margins": "Unusable: left {{left}}, right {{right}}, front {{front}}, back {{back}} mm",
     "tiles": "Tiles",
     "tileLine": "{{count}} pcs, {{width}} × {{depth}} mm on the bed",
     "prints": "Prints: {{list}}",
     "printEntry": "{{times}} × {{tiles}}",
     "tilesCount_one": "{{count}} tile",
     "tilesCount_other": "{{count}} tiles",
-    "turned": "The tiles only fit your bed when turned by 90°. Turn them in your slicer.",
+    "turned": "The tiles only fit the bed when turned by 90° in the slicer.",
     "tooSmall": "The drawer is too small for even one cell of 52 mm.",
-    "bedTooSmall": "A single cell does not fit on this print bed. Choose a larger bed."
+    "bedTooSmall": "The print bed is too small for a single cell."
   },
   "handle": {
     "width": "Width",
@@ -117,8 +127,8 @@
     "height": "Overall height in mm",
     "gripDepth": "Grip depth in mm",
     "footHoles": "Foot holes",
-    "footHolesHint": "For standing it in the grid without glue, on four press-in feet. Leave this off for gluing.",
-    "hint": "The handle is glued into a 1 × 1 cell of a base plate to lift the plate with everything on it. Keep it lower than the bins around it (a full-size bin is 60.4 mm plus feet) so the next layer sits flat. Roughen both surfaces and use a glue that suits the plate."
+    "footHolesHint": "For a firm stand in the grid without glue. Leave off for gluing.",
+    "hint": "Glued into a 1 × 1 cell of a base plate to lift the plate with its bins. The handle must be lower than the bins next to it (full-size bin: 60.4 mm without feet) so the next layer sits flat. Roughened surfaces bond better."
   },
   "download": {
     "bin": "Download bin (STL)",
@@ -139,7 +149,6 @@
     "onePrint": "One print"
   },
   "footer": {
-    "disclaimer": "Not affiliated with Auer Packaging. Dimensions were measured from models; print a test piece first.",
     "source": "Source code",
     "author": "moritz-manegold.de"
   },
@@ -153,10 +162,16 @@
     "tiles": "Tiles",
     "tileLine": "{{label}}: {{count}} × ({{width}} × {{depth}} mm), prints: {{list}}",
     "layout": "Layout, seen from above, back row first. A letter with ' is the tile turned by 180°.",
-    "stackGap": "Stacked tiles are separated by a gap of {{gap}} mm. Set your layer height to this value, so exactly one layer stays empty. The tiles barely bond; snap them apart after printing.",
+    "stackGap": "Stacked tiles are separated by a gap of {{gap}} mm. At a layer height of {{gap}} mm exactly one layer stays empty, so the tiles barely bond and snap apart after printing.",
     "stackInterface": "Stacked tiles are separated by a {{gap}} mm layer in a second material (the interface files). Load the tiles and the interface as one object with several parts and give the interface the other filament, for example PETG between PLA.",
     "single": "Every tile is printed on its own.",
     "noSupports": "No supports are needed. Print the tiles flat.",
+    "screws": "Every tile has four holes for 3.5 mm countersunk screws. The right length depends on the drawer floor: about {{height}} mm of the screw sit in the grid.",
     "test": "Print one tile as a test first and try it in the drawer. Dimensions were measured from models."
+  },
+  "notice": {
+    "title": "Please note",
+    "text": "This project is not affiliated with Auer Packaging. The dimensions were measured from models. A test piece is recommended before larger prints.",
+    "close": "Got it"
   }
 }

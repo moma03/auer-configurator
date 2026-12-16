@@ -30,7 +30,10 @@ export function DrawerResults({ plan, stack }: DrawerResultsProps) {
           { label: t('drawer.cells', { x: fmt(p.cellsX), y: fmt(p.cellsY) }), value: t('drawer.tilesCount', { count: p.groups.reduce((n, g) => n + g.placements.length, 0) }) },
         ]}
       />
-      <p className="m-0 text-sm text-muted">
+      <p className="m-0 flex gap-2 text-sm text-muted">
+        {Object.values(p.margins).some((margin) => margin > 0) && (
+          <span aria-hidden className="mt-1 h-3 w-3 shrink-0 rounded-sm bg-lost" />
+        )}
         {t('drawer.margins', {
           left: fmt(p.margins.left),
           right: fmt(p.margins.right),

@@ -60,6 +60,10 @@ export function DrawerPanel({ drawer, stack, plan, onDrawer, onStack }: DrawerPa
         </div>
       </Section>
 
+      <Section title={t('drawer.mounting')}>
+        <Toggle label={t('drawer.screwMounts')} hint={t('drawer.screwMountsHint')} checked={drawer.screwMounts} onChange={(screwMounts) => set({ screwMounts })} />
+      </Section>
+
       <Section title={t('drawer.printer')}>
         <PrinterSelect bed={drawer.bed} onChange={(bed) => set({ bed })} />
       </Section>

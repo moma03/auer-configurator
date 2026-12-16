@@ -14,9 +14,10 @@ The foot pattern repeats every 26 mm. Half-size bins therefore fit anywhere on
 the grid, and a half cell can use up leftover space.
 
 What is left between cells and drawer becomes a frame: ribs continue to a solid
-border at the drawer wall, so the grid cannot slide.
+border at the drawer wall, so the grid cannot slide. The preview tints this frame,
+because no bin fits there.
 
-A tile has the same outline at every height. The usual design with a wide foot
+A tile has the same outline at every height (screw holes aside). The usual design with a wide foot
 and a narrow rib on top was rejected: stacked prints need a flat, identical
 top and bottom.
 
@@ -44,6 +45,19 @@ symmetric under a 180° turn. The middle position would contradict itself and
 stays empty. A side of a single cell has only that middle position; it keeps one
 joint, and such tiles are not turned.
 
+## Screw mounts
+
+Optional, four per tile: in the outer corners of its full cells, 13 from both
+pitch lines. That is the middle between four possible feet, 9.3 from each, which
+leaves room for a pad of radius 5.5 that merges with the rib crossing. The hole
+takes a 3.5 countersunk wood screw with a head of up to 7, sunk about 0.25, since
+bins rest on top of the ribs.
+
+The countersink is the one exception to the constant outline. In a stack the
+next tile would start over an open cone, so stacked tiles are countersunk from
+below as well, leaving a neck of 0.6. At the default height of 3.6 that carries
+itself; thinner grids leave more of a bridge there.
+
 ## Stacked printing
 
 Identical tiles are printed on top of each other in one job.
@@ -57,4 +71,5 @@ Identical tiles are printed on top of each other in one job.
 Only identical tiles are stacked. Different ones would leave borders hanging over
 open windows.
 
-Not verified on a print: joint clearance, and how well stacks separate.
+Not verified on a print: joint clearance, and how well stacks separate, and the screw
+mounts.

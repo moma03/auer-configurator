@@ -35,6 +35,7 @@ export interface Parts {
 /** Builds only the part on show, from the given settings. Cheap parts first. */
 export function useParts(settings: Settings, ready: boolean, view: DrawerView): Parts {
   const { part, bin, drawer, stack, handle } = settings;
+  const { height, screwMounts } = drawer;
 
   const binMesh = useMemo(
     () => (ready && part === 'bin' ? attempt(() => buildBin(bin)) : null),
@@ -49,16 +50,16 @@ export function useParts(settings: Settings, ready: boolean, view: DrawerView): 
   const tiles = useMemo(
     () =>
       ready && plan?.ok
-        ? attempt(() => plan.plan.groups.map((group) => buildTilePrint(group, drawer.height, 1, SINGLE).tiles))
+        ? attempt(() => plan.plan.groups.map((group) => buildTilePrint(group, { height, screwMounts }, 1, SINGLE).tiles))
         : null,
-    [ready, plan, drawer.height],
+    [ready, plan, height, screwMounts],
   );
   const print = useMemo(() => {
     if (!ready || !plan?.ok || view !== 'print') return null;
     const group = plan.plan.groups[0];
     const count = printsFor(group.placements.length, stack)[0] ?? 1;
-    return attempt(() => buildTilePrint(group, drawer.height, count, stack));
-  }, [ready, plan, view, drawer.height, stack]);
+    return attempt(() => buildTilePrint(group, { height, screwMounts }, count, stack));
+  }, [ready, plan, view, height, screwMounts, stack]);
 
   return { bin: binMesh, handle: handleMesh, plan, tiles, print };
 }

@@ -29,6 +29,22 @@ const TILE = {
   padHalfWidth: 5,
 } as const;
 
+/**
+ * Mount for a 3.5 mm countersunk wood screw. It sits where the two ribs nearest
+ * a corner cross, in the middle between four possible feet, so no bin - not even
+ * a half one - is in its way.
+ */
+export const SCREW = {
+  /** From both pitch lines: half of a half cell. */
+  inset: HALF / 2,
+  padRadius: 5.5,
+  holeRadius: 2.05,
+  /** Room for a 7 mm head, slightly sunk: the bins rest on top of the ribs. */
+  headRadius: 3.75,
+  /** 90° head: as deep as it is wide. */
+  headDepth: 1.7,
+} as const;
+
 interface Extent {
   x0: number;
   y0: number;
@@ -125,7 +141,14 @@ function footClearance(k: Kernel, e: Extent): Shape {
   return k.CrossSection.union(xs.flatMap((x) => ys.map((y) => circle.translate(x, y))));
 }
 
-export function tileOutline(k: Kernel, s: TileShape): Shape {
+/** Screw positions in tile coordinates: the outer corners of the full cells. */
+export function screwPositions(s: TileShape): Vec2[] {
+  const ends = (cells: number) => [SCREW.inset, cells * PITCH - SCREW.inset];
+  return ends(s.cellsX).flatMap((x) => ends(s.cellsY).map((y): Vec2 => [x, y]));
+}
+
+/** The outline without screw holes; `screwMounts` adds the pads for them. */
+export function tileOutline(k: Kernel, s: TileShape, screwMounts = false): Shape {
   const e = extentOf(s);
   const { frame, cutBar, cutGap, padReach, padHalfWidth } = TILE;
   const union = (shapes: Shape[]) => k.CrossSection.union(shapes);
@@ -146,6 +169,10 @@ export function tileOutline(k: Kernel, s: TileShape): Shape {
   const pad = rect(k, -padReach, -padHalfWidth, 0, padHalfWidth);
   const pads = joints.filter((j) => !j.knob).map((j) => place(pad, j));
 
+  const screwPads = screwMounts
+    ? screwPositions(s).map((at) => k.CrossSection.circle(SCREW.padRadius, CIRCLE).translate(at))
+    : [];
+
   // The tile proper: drawer corners rounded, cut sides square and set back.
   const gap = (side: Side) => (side.cut ? cutGap : 0);
   const body = rect(k, e.x0 + gap(s.left), e.y0 + gap(s.front), e.x1 - gap(s.right), e.y1 - gap(s.back));
@@ -156,7 +183,7 @@ export function tileOutline(k: Kernel, s: TileShape): Shape {
   const rounded = polygon(k, roundedRect(round.x1 - round.x0, round.y1 - round.y0, TILE.outerCorner))
     .translate((round.x0 + round.x1) / 2, (round.y0 + round.y1) / 2);
 
-  let outline = filletConcave(union([...ribs, ...border, ...pads]), TILE.fillet)
+  let outline = filletConcave(union([...ribs, ...border, ...pads, ...screwPads]), TILE.fillet)
     .subtract(footClearance(k, { x0: 0, y0: 0, x1: s.cellsX * PITCH, y1: s.cellsY * PITCH }))
     .intersect(body)
     .intersect(rounded);

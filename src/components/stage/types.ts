@@ -18,6 +18,14 @@ export interface SceneLine {
   colour: string;
 }
 
+/** A see-through rectangle lying flat, from one corner to the opposite one. */
+export interface SceneArea {
+  from: [number, number];
+  to: [number, number];
+  z: number;
+  colour: string;
+}
+
 export interface SceneLabel {
   text: string;
   position: Vec3;
@@ -37,6 +45,7 @@ export interface Scene {
   items: SceneItem[];
   grid?: SceneGrid;
   lines?: SceneLine[];
+  areas?: SceneArea[];
   labels?: SceneLabel[];
   /** Dark outlines on sharp edges: clearer, but costly for many triangles. */
   edges?: boolean;

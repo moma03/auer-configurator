@@ -37,7 +37,7 @@ export function drawerZip(p: DrawerParams, plan: DrawerPlan, stack: StackParams,
     const counts = new Map<number, number>();
     for (const tiles of printsFor(group.placements.length, stack)) counts.set(tiles, (counts.get(tiles) ?? 0) + 1);
     for (const [tiles, times] of counts) {
-      const print = buildTilePrint(group, p.height, tiles, stack);
+      const print = buildTilePrint(group, p, tiles, stack);
       const name = `tile-${group.label}${tiles > 1 ? `-stack${tiles}` : ''}-print${times}x`;
       entries[`${name}.stl`] = toStl(print.tiles);
       if (print.interface) entries[`${name}-interface.stl`] = toStl(print.interface);

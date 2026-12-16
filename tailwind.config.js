@@ -21,6 +21,7 @@ export default {
         accent: colour('accent'),
         'on-accent': colour('on-accent'),
         warn: colour('warn'),
+        lost: colour('lost'),
       },
       fontFamily: {
         sans: ['Barlow', 'system-ui', 'sans-serif'],

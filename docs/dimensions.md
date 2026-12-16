@@ -46,8 +46,12 @@ without feet only lies on the grid.
 
 ## Pull tab
 
-- Flat top as wide as the label tape + 1; the underside rises at 45°, so it
-  prints without supports and a fingertip can hook under it.
+- Flat top as deep as the label is high, + 1. Any label from 6 to 60 fits, as far
+  as the bin leaves 8 open in front of it.
+- The underside overhangs by 55° from the vertical. It was 45° at first, which
+  prints easily but is so steep that a fingertip slides off. 60° and more is
+  where slicers start adding supports. A hook or lip at the tip is not possible:
+  it would start in mid-air. Not yet verified on a print.
 - It sits 2.8 below the ledge, not flush with it. Flush would be easier to read,
   but the feet of a stacked bin hang 2.0 (printed) to 2.6 (original) below the
   ledge and would hit it.

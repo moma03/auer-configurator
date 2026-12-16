@@ -85,7 +85,6 @@ export function BinPanel({ bin, onChange, mesh, bed }: BinPanelProps) {
             title: t('bin.storey', { fraction: label }),
           }))}
         />
-        <p className="m-0 -mt-2 text-sm text-muted">{t('bin.heightHint')}</p>
       </Section>
 
       <Section title={t('section.feet')}>
@@ -107,8 +106,17 @@ export function BinPanel({ bin, onChange, mesh, bed }: BinPanelProps) {
         />
         {tabOn && range && (
           <>
-            <div>
-              <p className="m-0 mb-1 text-base font-medium">{t('bin.labelWidth')}</p>
+            <div className="flex flex-col gap-3">
+              <NumberField
+                label={t('bin.labelWidth')}
+                value={clamp(bin.tab.labelWidth, range)}
+                onChange={(labelWidth) => setTab({ labelWidth })}
+                min={range.min}
+                max={range.max}
+                step={0.5}
+                unit="mm"
+                slider
+              />
               <Chips
                 label={t('bin.labelWidth')}
                 value={clamp(bin.tab.labelWidth, range)}

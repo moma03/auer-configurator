@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { drawerScene, EXPLODE } from '../src/components/preview/scenes';
+import { drawerScene, EXPLODE, lostStrips } from '../src/components/preview/scenes';
 import type { Palette } from '../src/components/preview/palette';
 import { planDrawer, type DrawerParams } from '../src/lib/drawer/plan';
 import { buildTilePrint } from '../src/lib/drawer/stack';
@@ -7,9 +7,9 @@ import { loadKernel } from '../src/lib/geometry/kernel';
 
 beforeAll(async () => { await loadKernel(); });
 
-const palette: Palette = { accent: '#000', grid: '#000', outline: '#000', interface: '#000', tints: ['#000'] };
+const palette: Palette = { accent: '#000', grid: '#000', outline: '#000', interface: '#000', lost: '#000', tints: ['#000'] };
 const drawer: DrawerParams = {
-  width: 560, depth: 430, play: 1, halfCells: false, alignX: 'centre', alignY: 'centre', height: 3.6,
+  width: 560, depth: 430, play: 1, halfCells: false, alignX: 'centre', alignY: 'centre', height: 3.6, screwMounts: false,
   bed: { width: 256, depth: 256 },
 };
 
@@ -18,7 +18,7 @@ describe('drawer preview', () => {
     const result = planDrawer(drawer);
     if (!result.ok) throw new Error(result.reason);
     const { plan } = result;
-    const meshes = plan.groups.map((group) => buildTilePrint(group, drawer.height, 1, { gap: 0.2, separation: 'gap' }).tiles);
+    const meshes = plan.groups.map((group) => buildTilePrint(group, drawer, 1, { gap: 0.2, separation: 'gap' }).tiles);
     const scene = drawerScene(plan, drawer, meshes, palette);
     expect(scene.items.some((item) => item.turnedAbout)).toBe(true);
 
@@ -40,6 +40,18 @@ describe('drawer preview', () => {
         expect(b[axis][0]).toBeGreaterThan(-1e-3);
         expect(b[axis][1]).toBeLessThan(size + 1e-3);
       }
+    }
+  });
+
+  it('marks exactly the space beside the cells as lost', () => {
+    for (const over of [{}, { halfCells: true }, { alignX: 'left' }, { width: 521, depth: 417 }] as Partial<DrawerParams>[]) {
+      const result = planDrawer({ ...drawer, ...over });
+      if (!result.ok) throw new Error(result.reason);
+      const { plan } = result;
+      const area = plan.groups.flatMap((group) => group.placements)
+        .flatMap((at) => lostStrips(plan, at))
+        .reduce((sum, { from, to }) => sum + (to[0] - from[0]) * (to[1] - from[1]), 0);
+      expect(area).toBeCloseTo(plan.width * plan.depth - plan.cellsX * plan.cellsY * 52 * 52, 1);
     }
   });
 });

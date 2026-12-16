@@ -65,6 +65,7 @@ export function drawerReadme(
     '',
     stacked ? t(stack.separation === 'gap' ? 'readme.stackGap' : 'readme.stackInterface', { gap }) : t('readme.single'),
     t('readme.noSupports'),
+    ...(drawer.screwMounts ? [t('readme.screws', { height: fmt(drawer.height) })] : []),
     t('readme.test'),
     '',
   ];

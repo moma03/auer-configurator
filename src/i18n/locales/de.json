@@ -12,7 +12,11 @@
   },
   "section": {
     "size": "Größe",
-    "feet": "Füßchen"
+    "feet": "Füße"
+  },
+  "field": {
+    "calculateLength": "Rechnen ist möglich, z. B. 60,4 + 2 cm",
+    "calculate": "Rechnen ist möglich, z. B. 2 + 3"
   },
   "bin": {
     "width": "Breite",
@@ -23,13 +27,12 @@
     "height": "Höhe in mm",
     "heightQuick": "Höhe in Lagen",
     "storey": "{{fraction}} × Lage",
-    "heightHint": "Ohne Füßchen. Zwei gestapelte Boxen mit einer halben Lage sind so hoch wie eine volle Box.",
-    "footHoles": "Löcher für Füßchen",
-    "footHolesHint": "Vier eingepresste Füßchen sichern die Box im Raster. Originalboxen sind inklusive Füßchen 63 mm hoch. Der Boden wird flach gedruckt, die Füßchen druckst du separat.",
+    "footHoles": "Löcher für Füße",
+    "footHolesHint": "Eingepresste Füße sichern die Box im Raster. Diese werden separat gedruckt.",
     "tab": "Grifflasche",
-    "tabHint": "Eine Lasche an der Vorderwand für ein Etikett und die Fingerspitze. Sie sitzt weit genug unter dem Rand, dass sich die Boxen weiter stapeln lassen.",
-    "tabUnavailable": "Keine Lasche möglich: Die Box ist zu niedrig oder zu flach.",
-    "labelWidth": "Breite des Etikettbands in mm",
+    "tabHint": "Lasche an der Vorderwand zum Greifen und für ein Etikett. Die Boxen bleiben stapelbar.",
+    "tabUnavailable": "Keine Lasche möglich: Die Box ist zu niedrig oder nicht tief genug.",
+    "labelWidth": "Höhe des Etiketts in mm",
     "position": "Position",
     "span": {
       "full": "Ganz",
@@ -50,7 +53,7 @@
     "grams": "etwa {{value}} g"
   },
   "bed": {
-    "warning": "Dieses Teil ist größer als dein Druckbett ({{width}} × {{depth}} mm). Wähle deinen Drucker unter Schubladenraster."
+    "warning": "Dieses Teil ist größer als das Druckbett ({{width}} × {{depth}} mm). Der Drucker lässt sich unter Schubladenraster ändern."
   },
   "drawer": {
     "width": "Innenbreite in mm",
@@ -72,10 +75,17 @@
     },
     "back": "Hinten",
     "front": "Vorn",
+    "mounting": "Befestigung",
+    "screwMounts": "Schraublöcher",
+    "screwMountsHint": "Vier Löcher je Kachel für Senkkopfschrauben mit 3,5 mm. Die Köpfe liegen versenkt unter den Boxen.",
     "printer": "Drucker",
     "printers": {
       "bambu": "Bambu Lab P / X / A1 (256 × 256)",
       "a1mini": "Bambu Lab A1 mini (180 × 180)",
+      "h2s": "Bambu Lab H2S (340 × 320)",
+      "a2l": "Bambu Lab A2L (330 × 320)",
+      "h2d": "Bambu Lab H2D (325 × 320)",
+      "h2c": "Bambu Lab H2C (305 × 320)",
       "mk4": "Prusa MK4 (250 × 210)",
       "coreone": "Prusa Core One (250 × 220)",
       "generic220": "220 × 220",
@@ -84,14 +94,14 @@
     "bedWidth": "Druckbettbreite in mm",
     "bedDepth": "Druckbetttiefe in mm",
     "stack": "Gestapelt drucken",
-    "stackHint": "Druckt gleiche Kacheln übereinander in einem Auftrag. Danach brichst du sie auseinander.",
+    "stackHint": "Gleiche Kacheln werden übereinander in einem Auftrag gedruckt und danach auseinandergebrochen.",
     "separation": "Trennung",
     "separations": {
       "gap": "Leere Schicht",
       "interface": "Anderes Material"
     },
-    "gapHint": "Stelle den Abstand auf deine Schichthöhe, dann bleibt eine Schicht leer. Brich die Kacheln nach dem Druck auseinander.",
-    "interfaceHint": "Zum Beispiel PETG zwischen PLA. Der ZIP-Datei liegt eine zweite STL bei: Lade beide als ein Objekt mit mehreren Teilen und weise der Trennschicht das andere Filament zu.",
+    "gapHint": "Entspricht der Abstand der Schichthöhe, bleibt genau eine Schicht leer und die Kacheln lassen sich trennen.",
+    "interfaceHint": "Zum Beispiel PETG zwischen PLA. Die ZIP-Datei enthält dafür eine zweite STL. Im Slicer beide als ein Objekt mit mehreren Teilen laden und der Trennschicht das andere Filament zuweisen.",
     "gap": "Abstand in mm",
     "maxTiles": "Kacheln pro Druck, höchstens",
     "fine": "Feinabstimmung",
@@ -100,31 +110,31 @@
     "ribHeight": "Höhe der Rippen in mm",
     "result": "Ergebnis",
     "cells": "{{x}} × {{y}} Zellen",
-    "margins": "Restplatz: links {{left}}, rechts {{right}}, vorn {{front}}, hinten {{back}} mm",
+    "margins": "Nicht nutzbar: links {{left}}, rechts {{right}}, vorn {{front}}, hinten {{back}} mm",
     "tiles": "Kacheln",
     "tileLine": "{{count}} Stück, {{width}} × {{depth}} mm auf dem Druckbett",
     "prints": "Drucke: {{list}}",
     "printEntry": "{{times}} × {{tiles}}",
     "tilesCount_one": "{{count}} Kachel",
     "tilesCount_other": "{{count}} Kacheln",
-    "turned": "Die Kacheln passen nur um 90° gedreht auf dein Druckbett. Drehe sie im Slicer.",
+    "turned": "Die Kacheln passen nur um 90° gedreht auf das Druckbett und müssen im Slicer gedreht werden.",
     "tooSmall": "Die Schublade ist zu klein für eine einzige Zelle von 52 mm.",
-    "bedTooSmall": "Nicht einmal eine einzelne Zelle passt auf dieses Druckbett. Wähle ein größeres."
+    "bedTooSmall": "Das Druckbett ist zu klein für eine einzelne Zelle."
   },
   "handle": {
     "width": "Breite",
     "units": "{{value}} Einheiten",
     "height": "Gesamthöhe in mm",
     "gripDepth": "Grifftiefe in mm",
-    "footHoles": "Löcher für Füßchen",
-    "footHolesHint": "Damit steht der Griff ohne Kleber auf vier eingepressten Füßchen im Raster. Zum Einkleben ausgeschaltet lassen.",
-    "hint": "Der Griff wird in eine 1 × 1-Zelle einer Grundplatte geklebt, damit du die Platte samt allem darauf anheben kannst. Halte ihn niedriger als die Boxen drumherum (eine volle Box ist 60,4 mm hoch plus Füßchen), damit die nächste Lage flach aufliegt. Raue beide Flächen an und nimm einen Kleber, der zur Platte passt."
+    "footHoles": "Löcher für Füße",
+    "footHolesHint": "Für sicheren Stand im Raster ohne Kleber. Zum Einkleben ausgeschaltet lassen.",
+    "hint": "Wird in eine 1 × 1-Zelle einer Grundplatte geklebt, um die Platte samt Boxen anzuheben. Der Griff muss niedriger sein als die Boxen daneben (volle Box: 60,4 mm ohne Füße), damit die nächste Lage flach aufliegt. Angeraute Klebeflächen halten besser."
   },
   "download": {
     "bin": "Box herunterladen (STL)",
     "handle": "Griff herunterladen (STL)",
     "drawer": "Alle Kacheln herunterladen (ZIP)",
-    "feet": "{{count}} Füßchen herunterladen (STL)",
+    "feet": "{{count}} Füße herunterladen (STL)",
     "busy": "Wird vorbereitet …",
     "failed": "Die Datei konnte nicht erstellt werden: {{message}}"
   },
@@ -139,7 +149,6 @@
     "onePrint": "Ein Druck"
   },
   "footer": {
-    "disclaimer": "Nicht mit Auer Packaging verbunden. Die Maße stammen aus vermessenen Modellen, drucke zuerst ein Testteil.",
     "source": "Quellcode",
     "author": "moritz-manegold.de"
   },
@@ -147,16 +156,22 @@
     "title": "Schubladenraster {{width}} × {{depth}} mm für Auer-Einsatzkästen",
     "summary": "Das Raster hat {{x}} × {{y}} Zellen in {{tiles}} Kacheln und lässt {{play}} mm Spiel in der Schublade.",
     "files": "Dateien",
-    "fileTile": "tile-<Buchstabe>-print<n>x.stl: ein Druck einer Kachel. <n> ist, wie oft du ihn druckst.",
+    "fileTile": "tile-<Buchstabe>-print<n>x.stl: ein Druck einer Kachel. <n> ist die Anzahl der nötigen Drucke.",
     "fileStack": "tile-<Buchstabe>-stack<k>-print<n>x.stl: dasselbe mit <k> gleichen Kacheln, die in einem Druck übereinander stehen.",
-    "fileInterface": "…-interface.stl: die Trennschichten; drucke sie im zweiten Material.",
+    "fileInterface": "…-interface.stl: die Trennschichten, zu drucken im zweiten Material.",
     "tiles": "Kacheln",
     "tileLine": "{{label}}: {{count}} × ({{width}} × {{depth}} mm), Drucke: {{list}}",
     "layout": "Anordnung von oben gesehen, hintere Reihe zuerst. Ein Buchstabe mit ' ist die um 180° gedrehte Kachel.",
-    "stackGap": "Gestapelte Kacheln trennt ein Abstand von {{gap}} mm. Stelle deine Schichthöhe auf diesen Wert, dann bleibt genau eine Schicht leer. Die Kacheln haften kaum aneinander; brich sie nach dem Druck auseinander.",
-    "stackInterface": "Gestapelte Kacheln trennt eine {{gap}} mm dicke Schicht aus einem zweiten Material (die Interface-Dateien). Lade Kacheln und Trennschicht als ein Objekt mit mehreren Teilen und weise der Trennschicht das andere Filament zu, zum Beispiel PETG zwischen PLA.",
+    "stackGap": "Gestapelte Kacheln trennt ein Abstand von {{gap}} mm. Bei einer Schichthöhe von {{gap}} mm bleibt genau eine Schicht leer. Die Kacheln haften dann kaum aneinander und lassen sich nach dem Druck auseinanderbrechen.",
+    "stackInterface": "Gestapelte Kacheln trennt eine {{gap}} mm dicke Schicht aus einem zweiten Material (die Interface-Dateien). Kacheln und Trennschicht als ein Objekt mit mehreren Teilen laden und der Trennschicht das andere Filament zuweisen, zum Beispiel PETG zwischen PLA.",
     "single": "Jede Kachel wird einzeln gedruckt.",
-    "noSupports": "Stützstrukturen sind nicht nötig. Drucke die Kacheln flach.",
-    "test": "Drucke zuerst eine Kachel als Test und probiere sie in der Schublade aus. Die Maße stammen aus vermessenen Modellen."
+    "noSupports": "Die Kacheln werden flach und ohne Stützstrukturen gedruckt.",
+    "screws": "Je Kachel sind vier Löcher für Senkkopfschrauben mit 3,5 mm vorgesehen. Die Schraubenlänge richtet sich nach der Dicke des Schubladenbodens: Im Raster stecken davon etwa {{height}} mm.",
+    "test": "Vor dem Druck aller Kacheln empfiehlt sich eine einzelne Testkachel zum Anprobieren in der Schublade. Die Maße stammen aus vermessenen Modellen."
+  },
+  "notice": {
+    "title": "Hinweis",
+    "text": "Dieses Projekt ist nicht mit Auer Packaging verbunden. Die Maße stammen aus vermessenen Modellen. Vor größeren Drucken empfiehlt sich ein Testteil.",
+    "close": "Verstanden"
   }
 }

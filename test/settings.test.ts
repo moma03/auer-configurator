@@ -10,7 +10,7 @@ const changed = (): Settings => {
   s.bin = { unitsX: 3.5, unitsY: 2, height: 41.6, footHoles: false,
     tab: { enabled: true, labelWidth: 18, span: 'right', length: 30 } };
   s.drawer = { width: 612.5, depth: 400, play: 2, halfCells: true, alignX: 'left', alignY: 'back',
-    height: 4.4, bed: { width: 180, depth: 180 } };
+    height: 4.4, screwMounts: true, bed: { width: 180, depth: 180 } };
   s.stack = { enabled: false, separation: 'interface', gap: 0.25, maxTiles: 8 };
   s.handle = { unitsX: 2, height: 50, gripDepth: 18, footHoles: false };
   return s;
@@ -80,5 +80,23 @@ describe('parseNumber', () => {
 
   it('rejects anything else', () => {
     for (const text of ['', ' ', 'abc', '1,2,3', '1e5', '--1', '.']) expect(parseNumber(text)).toBeNull();
+  });
+});
+
+describe('calculations in number fields', () => {
+  it('follows the usual order and converts units', () => {
+    const cases: [string, number][] = [
+      ['60,4 + 2cm', 80.4], ['60.4+2 CM', 80.4], ['2 + 3 * 4', 14], ['(56 - 2) / 3', 18],
+      ['3 × 5,2 cm', 156], ['0,5m - 1 in', 474.6], ['-(2 - 5)', 3], ['10 - 2 - 3', 5], ['(1cm + 2) * 2', 24],
+    ];
+    for (const [text, value] of cases) expect(parseNumber(text, true), text).toBeCloseTo(value, 9);
+  });
+  it('rejects unfinished or meaningless input', () => {
+    for (const text of ['60,4 +', '(2 + 3', '2)', '2 3', '1/0', '2cm * 2cm', '4 / 2cm', 'cm', '2 cm mm', '()', '2 km'])
+      expect(parseNumber(text, true), text).toBeNull();
+  });
+  it('takes no units where the value is a count', () => {
+    expect(parseNumber('2 + 3')).toBe(5);
+    expect(parseNumber('2 cm')).toBeNull();
   });
 });
