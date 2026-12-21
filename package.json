@@ -17,7 +17,7 @@
     "@fontsource/barlow-semi-condensed": "^5.3.1",
     "fflate": "^0.8.4",
     "i18next": "^27.2.13",
-    "lucide-react": "^1.93.0",
+    "lucide-react": "^1.94.0",
     "manifold-3d": "^4.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
