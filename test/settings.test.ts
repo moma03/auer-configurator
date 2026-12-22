@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DRAWER_LIMITS } from '../src/lib/drawer/plan';
 import { BIN_LIMITS, maxTabLength } from '../src/lib/parts/bin';
-import { parseNumber } from '../src/components/fields/parseNumber';
+import { parseCount, parseNumber } from '../src/components/fields/parseNumber';
 import { cloneSettings, DEFAULTS, fromQuery, toQuery, type Settings } from '../src/lib/settings';
 
 const changed = (): Settings => {
@@ -82,6 +82,14 @@ describe('parseNumber', () => {
 
   it('rejects anything else', () => {
     for (const text of ['', ' ', 'abc', '1,2,3', '1e5', '--1', '.']) expect(parseNumber(text)).toBeNull();
+  });
+});
+
+describe('parseCount', () => {
+  it('takes thousands separators', () => {
+    const cases: [string, number][] = [['11.550', 11550], ['11,550', 11550], ['11 550', 11550], ['11550', 11550], ['1.000.000', 1e6], ['2 * 2.970', 5940], ['100', 100], ['2,6', 3]];
+    for (const [text, value] of cases) expect(parseCount(text), text).toBe(value);
+    expect(parseCount('abc')).toBeNull();
   });
 });
 

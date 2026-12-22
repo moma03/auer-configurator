@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNumberFormat } from '../../i18n/format';
 import { clamp, round } from '../../lib/settings';
-import { parseNumber } from './parseNumber';
+import { parseCount, parseNumber } from './parseNumber';
 
 interface NumberFieldProps {
   label: string;
@@ -15,6 +15,8 @@ interface NumberFieldProps {
   unit?: string;
   /** Show a slider beside the number. */
   slider?: boolean;
+  /** A whole number, which may be typed with thousands separators. */
+  count?: boolean;
   hint?: string;
   disabled?: boolean;
 }
@@ -24,22 +26,24 @@ interface NumberFieldProps {
  * are passed on, so a half-typed "1" in a field that needs 60 does not shrink
  * the part; on blur the text is clamped and tidied.
  */
-export function NumberField({ label, value, onChange, min, max, step, unit, slider, hint, disabled }: NumberFieldProps) {
+export function NumberField({ label, value, onChange, min, max, step, unit, slider, count, hint, disabled }: NumberFieldProps) {
   const id = useId();
   const hintId = `${id}-hint`;
   const { t } = useTranslation();
   const format = useNumberFormat();
   const [draft, setDraft] = useState<string | null>(null);
 
+  const parse = (text: string) => (count ? parseCount(text) : parseNumber(text, unit === 'mm'));
+
   const type = (text: string) => {
     setDraft(text);
-    const parsed = parseNumber(text, unit === 'mm');
+    const parsed = parse(text);
     if (parsed !== null && parsed >= min && parsed <= max) onChange(round(parsed, 3));
   };
 
   const commit = () => {
     if (draft === null) return;
-    const parsed = parseNumber(draft, unit === 'mm');
+    const parsed = parse(draft);
     setDraft(null);
     if (parsed === null) return;
     const next = clamp(parsed, { min, max });

@@ -217,7 +217,7 @@
     "speed": "Print speed in %",
     "wear": "Wear in € per hour",
     "surcharge": "Colour surcharge at Auer in € per piece",
-    "rowFilament": "Filament, {{grams}} g",
+    "rowFilament": "Filament, {{weight}}",
     "rowElectricity": "Electricity, {{kwh}} kWh",
     "rowWear": "Wear",
     "rowTotal": "Total",
@@ -228,7 +228,8 @@
     "hours": "about {{hours}} h {{minutes}} min",
     "assumptions": "Adjust assumptions",
     "assumptionsHint": "A print speed of 100% matches a Bambu Lab P1S with its standard profile; an A1 takes a little longer for single small parts. 100 W is a typical average for PLA. Failed prints and labour are not included.",
-    "surchargeHint": "The six standard colours cost the same in the Auer shop. For other colours, the surcharge can be entered here."
+    "surchargeHint": "The six standard colours cost the same in the Auer shop. For other colours, the surcharge can be entered here.",
+    "days": "about {{days}} days ({{hours}} h)"
   },
   "shop": {
     "title": "Ordering from Auer instead",
@@ -244,6 +245,7 @@
     "perHour": "The saving comes to {{amount}} per hour of print time.",
     "differs": "The original is 63 mm high including its feet and has no tab.",
     "source": "Prices for private customers in Germany including VAT, as of {{date}}. Free shipping from {{free}}. Shipping may vary with the size of the order.",
-    "link": "To the Auer shop"
+    "link": "To the Auer shop",
+    "pallet": "Pallet ({{pieces}})"
   }
 }

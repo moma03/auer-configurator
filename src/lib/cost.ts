@@ -24,7 +24,8 @@ export interface CostParams {
 }
 
 export const COST_LIMITS = {
-  quantity: { min: 1, max: 5000 },
+  /** Beyond the largest pallet, 11,550 pieces. */
+  quantity: { min: 1, max: 20_000 },
   filament: { min: 1, max: 200 },
   electricity: { min: 0, max: 2 },
   watts: { min: 10, max: 1000 },
@@ -147,9 +148,10 @@ export function printCost(job: PrintJob, p: CostParams): PrintCost {
 
 /**
  * The quantity from which ordering stays cheaper, or null if it never is.
- * Searched, not solved: full beds and free shipping both make steps.
+ * Searched, not solved: full beds, free shipping and the
+ * pallet price all make steps.
  */
-export function orderingPaysFrom(print: (quantity: number) => number, order: (quantity: number) => number, max = 2000): number | null {
+export function orderingPaysFrom(print: (quantity: number) => number, order: (quantity: number) => number, max: number = COST_LIMITS.quantity.max): number | null {
   let from: number | null = null;
   for (let quantity = max; quantity >= 1 && order(quantity) < print(quantity); quantity--) from = quantity;
   return from;

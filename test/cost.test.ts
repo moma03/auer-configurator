@@ -80,6 +80,11 @@ describe('costs', () => {
 });
 
 describe('ordering', () => {
+  it('finds the pallet price, however large the pallet', () => {
+    const offer = offerFor({ unitsX: 1, unitsY: 1 })!;
+    expect(orderingPaysFrom((n) => n * 0.37, (n) => orderCost(offer, n, 0).total)).toBe(11_550);
+  });
+
   it('finds the original in either orientation, and only if it exists', () => {
     expect(offerFor({ unitsX: 3, unitsY: 2 })?.article).toBe('SB E 23');
     expect(offerFor({ unitsX: 2, unitsY: 3 })?.article).toBe('SB E 23');

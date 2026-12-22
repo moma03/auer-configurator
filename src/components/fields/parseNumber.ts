@@ -97,3 +97,9 @@ export function parseNumber(text: string, units = false): number | null {
   const tokens = tokenise(text);
   return tokens && new Calculation(tokens, units).result();
 }
+
+/** A count: dots, commas and spaces before three digits group them, so "11.550" is 11550. */
+export function parseCount(text: string): number | null {
+  const count = parseNumber(text.replace(/(\d)[.,'\s](?=\d{3}(?!\d))/g, '$1'));
+  return count === null ? null : Math.round(count);
+}

@@ -217,7 +217,7 @@
     "speed": "Drucktempo in %",
     "wear": "Verschleiß in € pro Stunde",
     "surcharge": "Farbaufschlag bei Auer in € pro Stück",
-    "rowFilament": "Filament, {{grams}} g",
+    "rowFilament": "Filament, {{weight}}",
     "rowElectricity": "Strom, {{kwh}} kWh",
     "rowWear": "Verschleiß",
     "rowTotal": "Gesamt",
@@ -228,7 +228,8 @@
     "hours": "etwa {{hours}} h {{minutes}} min",
     "assumptions": "Annahmen anpassen",
     "assumptionsHint": "100 % Drucktempo entspricht einem Bambu Lab P1S im Standardprofil, ein A1 braucht für einzelne kleine Teile etwas länger. 100 W sind ein typischer Mittelwert für PLA. Fehldrucke und Arbeitszeit sind nicht enthalten.",
-    "surchargeHint": "Die sechs Standardfarben kosten im Auer-Shop gleich viel. Für andere Farben lässt sich der Aufschlag hier eintragen."
+    "surchargeHint": "Die sechs Standardfarben kosten im Auer-Shop gleich viel. Für andere Farben lässt sich der Aufschlag hier eintragen.",
+    "days": "etwa {{days}} Tage ({{hours}} h)"
   },
   "shop": {
     "title": "Stattdessen bei Auer bestellen",
@@ -244,6 +245,7 @@
     "perHour": "Die Ersparnis entspricht {{amount}} pro Stunde Druckzeit.",
     "differs": "Das Original ist inklusive Füßen 63 mm hoch und hat keine Lasche.",
     "source": "Preise für Privatkunden in Deutschland inkl. MwSt., Stand {{date}}. Versandkostenfrei ab {{free}}. Je nach Bestellumfang kann der Versand abweichen.",
-    "link": "Zum Auer-Shop"
+    "link": "Zum Auer-Shop",
+    "pallet": "Palette ({{pieces}})"
   }
 }

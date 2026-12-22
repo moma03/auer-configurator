@@ -5,6 +5,7 @@ import { COST_LIMITS, orderingPaysFrom, printCost, type CostParams, type PrintJo
 import { isLikeOriginal, offerFor, orderCost, SHOP } from '../../lib/shop';
 import type { BinParams } from '../../lib/parts/bin';
 import { Facts } from '../Facts';
+import { Chips } from '../fields/Chips';
 import { NumberField } from '../fields/NumberField';
 import { Section } from '../fields/Section';
 
@@ -21,7 +22,7 @@ interface CostSectionProps {
 
 /** What printing costs in material, power and time, and for bins what Auer charges instead. */
 export function CostSection({ cost, onChange, jobFor, fixedQuantity, bin }: CostSectionProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const fmt = useNumberFormat();
   const money = useMoneyFormat();
   const set = (patch: Partial<CostParams>) => onChange({ ...cost, ...patch });
@@ -30,16 +31,22 @@ export function CostSection({ cost, onChange, jobFor, fixedQuantity, bin }: Cost
       label={t(`cost.${key}`)}
       hint={hint}
       value={cost[key]}
-      onChange={(value) => set({ [key]: key === 'quantity' ? Math.round(value) : value })}
+      onChange={(value) => set({ [key]: value })}
+      count={key === 'quantity'}
       min={COST_LIMITS[key].min}
       max={COST_LIMITS[key].max}
     />
   );
+  const grouped = (value: number) => new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 0 }).format(value);
+  const weight = (grams: number) => (grams < 1000 ? `${fmt(grams, 0)} g` : `${fmt(grams / 1000, 1)} kg`);
   const duration = (minutes: number) => {
     const whole = Math.max(1, Math.round(minutes));
+    // Nobody pictures 5000 hours.
+    if (whole >= 72 * 60) return t('cost.days', { days: grouped(whole / 1440), hours: grouped(whole / 60) });
     return whole < 60 ? t('cost.minutes', { minutes: whole }) : t('cost.hours', { hours: Math.floor(whole / 60), minutes: whole % 60 });
   };
 
+  const offer = bin && offerFor(bin);
   const quantity = fixedQuantity ? 1 : cost.quantity;
   const job = jobFor?.(quantity);
   const print = job && printCost(job, cost);
@@ -50,10 +57,21 @@ export function CostSection({ cost, onChange, jobFor, fixedQuantity, bin }: Cost
         {!fixedQuantity && field('quantity')}
         {field('filament')}
       </div>
+      {offer && (
+        <Chips
+          label={t('cost.quantity')}
+          value={quantity}
+          onPick={(value) => set({ quantity: value })}
+          chips={[
+            ...[10, 100, 1000].map((value) => ({ value, label: grouped(value) })),
+            { value: offer.pallet.pieces, label: t('shop.pallet', { pieces: grouped(offer.pallet.pieces) }) },
+          ]}
+        />
+      )}
       {job && print && (
         <Facts
           rows={[
-            { label: t('cost.rowFilament', { grams: fmt(job.grams, 0) }), value: money(print.filament) },
+            { label: t('cost.rowFilament', { weight: weight(job.grams) }), value: money(print.filament) },
             { label: t('cost.rowElectricity', { kwh: fmt(print.kwh, 2) }), value: money(print.electricity) },
             ...(cost.wear > 0 ? [{ label: t('cost.rowWear'), value: money(print.wear) }] : []),
             { label: t('cost.rowTotal'), value: money(print.total) },
