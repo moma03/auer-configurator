@@ -9,10 +9,12 @@ const changed = (): Settings => {
   s.part = 'drawer';
   s.bin = { unitsX: 3.5, unitsY: 2, height: 41.6, footHoles: false,
     tab: { enabled: true, labelWidth: 18, span: 'right', length: 30 } };
-  s.drawer = { width: 612.5, depth: 400, play: 2, halfCells: true, alignX: 'left', alignY: 'back',
+  s.insert = { unitsX: 3, labelWidth: 18, full: false, length: 60 };
+  s.drawer = { drawers: [{ width: 612.5, depth: 400, count: 1 }, { width: 300, depth: 450, count: 3 }], play: 2, halfCells: true, looseEdge: true, alignX: 'left', alignY: 'back',
     height: 4.4, screwMounts: true, bed: { width: 180, depth: 180 } };
   s.stack = { enabled: false, separation: 'interface', gap: 0.25, maxTiles: 8 };
   s.handle = { unitsX: 2, height: 50, gripDepth: 18, footHoles: false };
+  s.cost = { quantity: 40, filament: 19.5, electricity: 0.29, watts: 80, speed: 90, wear: 0.2, surcharge: 0.05 };
   return s;
 };
 
@@ -40,11 +42,11 @@ describe('settings link', () => {
   });
 
   it('clamps numbers into their limits and onto their steps', () => {
-    const s = fromQuery('?bw=99&bd=0&bh=1&dw=5&pw=99999&sm=1000&sg=0.33&hw=2.4&dr=3.5');
+    const s = fromQuery('?bw=99&bd=0&bh=1&ds=5x400_junk_1x2x3x4&pw=99999&sm=1000&sg=0.33&hw=2.4&dr=3.5');
     expect(s.bin.unitsX).toBe(BIN_LIMITS.units.max);
     expect(s.bin.unitsY).toBe(BIN_LIMITS.units.min);
     expect(s.bin.height).toBe(BIN_LIMITS.height.min);
-    expect(s.drawer.width).toBe(DRAWER_LIMITS.size.min);
+    expect(s.drawer.drawers).toEqual([{ width: DRAWER_LIMITS.size.min, depth: 400, count: 1 }]);
     expect(s.drawer.bed.width).toBe(DRAWER_LIMITS.bed.max);
     expect(s.stack.maxTiles).toBe(30);
     expect(s.stack.gap).toBe(0.35);

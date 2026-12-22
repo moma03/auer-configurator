@@ -1,6 +1,7 @@
 import { build, type Kernel, type PartMesh, type Shape, type Solid } from '../geometry/kernel';
 import { CIRCLE } from '../geometry/shapes';
-import type { DrawerParams, TileGroup, TileShape } from './plan';
+import { isStrip, type DrawerParams, type PieceGroup, type StripShape, type TileShape } from './plan';
+import { stripOutline } from './strip';
 import { SCREW, screwPositions, tileOrigin, tileOutline } from './tile';
 
 /**
@@ -32,6 +33,14 @@ export function printsFor(quantity: number, stack: StackParams): number[] {
   return [...Array<number>(full).fill(perPrint), ...(rest ? [rest] : [])];
 }
 
+/** Narrower strips would topple in a stack and are printed one by one. */
+const MIN_STACK_WIDTH = 10;
+
+export type AnyShape = TileShape | StripShape;
+
+export const printsOf = ({ shape, quantity }: Pick<PieceGroup<AnyShape>, 'shape' | 'quantity'>, stack: StackParams): number[] =>
+  printsFor(quantity, isStrip(shape) && Math.min(shape.width, shape.depth) < MIN_STACK_WIDTH ? { ...stack, enabled: false } : stack);
+
 export interface TilePrint {
   tiles: PartMesh;
   /** Separating layers, to be printed in the other material. */
@@ -59,11 +68,12 @@ function screwHole(k: Kernel, height: number, relief: number): Solid {
 }
 
 /**
- * A tile, its lower left corner at the origin. In a stack, the underside would
+ * A tile or strip, its lower left corner at the origin. In a stack, the underside would
  * start over the open countersink of the tile below, so there the hole narrows
  * from below too and carries itself.
  */
-function tileSolid(k: Kernel, shape: TileShape, { height, screwMounts }: TileParams, stacked: boolean): Solid {
+function pieceSolid(k: Kernel, shape: AnyShape, { height, screwMounts }: TileParams, stacked: boolean): Solid {
+  if (isStrip(shape)) return stripOutline(k, shape).extrude(height);
   const [x, y] = tileOrigin(shape);
   const plain = tileOutline(k, shape, screwMounts).extrude(height);
   if (!screwMounts) return plain.translate(-x, -y, 0);
@@ -75,7 +85,8 @@ function tileSolid(k: Kernel, shape: TileShape, { height, screwMounts }: TilePar
 }
 
 /** The layer between two tiles: their outline, open where the countersinks are. */
-function interfaceOutline(k: Kernel, shape: TileShape, screwMounts: boolean): Shape {
+function interfaceOutline(k: Kernel, shape: AnyShape, screwMounts: boolean): Shape {
+  if (isStrip(shape)) return stripOutline(k, shape);
   const [x, y] = tileOrigin(shape);
   const outline = tileOutline(k, shape, screwMounts);
   const heads = screwPositions(shape).map((at) => k.CrossSection.circle(SCREW.headRadius, CIRCLE).translate(at));
@@ -87,14 +98,14 @@ const repeat = (k: Kernel, solid: Solid, count: number, step: number, from = 0):
 
 /** One print of `count` tiles, with the drawer's lower left corner at the origin. */
 export function buildTilePrint(
-  group: Pick<TileGroup, 'shape'>,
+  group: { shape: AnyShape },
   tile: TileParams,
   count: number,
   stack: Pick<StackParams, 'gap' | 'separation'>,
 ): TilePrint {
   const step = tile.height + stack.gap;
   return {
-    tiles: build((k) => repeat(k, tileSolid(k, group.shape, tile, count > 1), count, step)),
+    tiles: build((k) => repeat(k, pieceSolid(k, group.shape, tile, count > 1), count, step)),
     interface: count > 1 && stack.separation === 'interface'
       ? build((k) => repeat(k, interfaceOutline(k, group.shape, tile.screwMounts).extrude(stack.gap), count - 1, step, tile.height))
       : null,

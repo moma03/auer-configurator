@@ -1,11 +1,16 @@
 import { useTranslation } from 'react-i18next';
 import type { DrawerParams, PlanResult } from '../../lib/drawer/plan';
-import { DRAWER_LIMITS } from '../../lib/drawer/plan';
+import { DRAWER_LIMITS, piecesOf } from '../../lib/drawer/plan';
+import { drawerJob, type CostParams } from '../../lib/cost';
+import type { Built } from '../../hooks/useParts';
+import type { PartMesh } from '../../lib/geometry/kernel';
 import type { StackParams } from '../../lib/drawer/stack';
 import { GridPicker } from '../fields/GridPicker';
 import { NumberField } from '../fields/NumberField';
 import { Section } from '../fields/Section';
 import { Toggle } from '../fields/Toggle';
+import { CostSection } from './CostSection';
+import { DrawerSizes } from './DrawerSizes';
 import { DrawerResults } from './DrawerResults';
 import { PrinterSelect } from './PrinterSelect';
 import { StackControls } from './StackControls';
@@ -14,38 +19,31 @@ interface DrawerPanelProps {
   drawer: DrawerParams;
   stack: StackParams;
   plan: PlanResult | null;
+  /** One mesh per group of the plan. */
+  tiles: Built<PartMesh[]> | null;
+  cost: CostParams;
+  onCost: (cost: CostParams) => void;
   onDrawer: (drawer: DrawerParams) => void;
   onStack: (stack: StackParams) => void;
 }
 
-export function DrawerPanel({ drawer, stack, plan, onDrawer, onStack }: DrawerPanelProps) {
+export function DrawerPanel({ drawer, stack, plan, tiles, cost, onCost, onDrawer, onStack }: DrawerPanelProps) {
   const { t } = useTranslation();
+  const jobFor = plan?.ok && tiles?.ok
+    ? () => drawerJob(piecesOf(plan.plan), tiles.value.map((mesh) => mesh.volume), stack)
+    : null;
   const set = (patch: Partial<DrawerParams>) => onDrawer({ ...drawer, ...patch });
 
   return (
     <>
       <Section title={t('section.size')}>
-        <NumberField
-          label={t('drawer.width')}
-          value={drawer.width}
-          onChange={(width) => set({ width })}
-          min={DRAWER_LIMITS.size.min}
-          max={DRAWER_LIMITS.size.max}
-          step={1}
-          unit="mm"
-          slider
-        />
-        <NumberField
-          label={t('drawer.depth')}
-          value={drawer.depth}
-          onChange={(depth) => set({ depth })}
-          min={DRAWER_LIMITS.size.min}
-          max={DRAWER_LIMITS.size.max}
-          step={1}
-          unit="mm"
-          slider
-        />
+        <DrawerSizes drawers={drawer.drawers} onChange={(drawers) => {
+          // Only a loose edge lets drawers of different sizes share tiles, so it comes with the second one.
+          const second = drawer.drawers.length === 1 && drawers.length > 1;
+          set(second ? { drawers, looseEdge: true } : { drawers });
+        }} />
         <Toggle label={t('drawer.halfCells')} hint={t('drawer.halfCellsHint')} checked={drawer.halfCells} onChange={(halfCells) => set({ halfCells })} />
+        <Toggle label={t('drawer.looseEdge')} hint={t('drawer.looseEdgeHint')} checked={drawer.looseEdge} onChange={(looseEdge) => set({ looseEdge })} />
         <div>
           <GridPicker
             label={t('drawer.align')}
@@ -56,7 +54,7 @@ export function DrawerPanel({ drawer, stack, plan, onDrawer, onStack }: DrawerPa
             backLabel={t('drawer.back')}
             frontLabel={t('drawer.front')}
           />
-          <p className="m-0 mt-2 text-sm text-muted">{t('drawer.alignHint')}</p>
+          <p className="m-0 mt-2 text-sm text-muted">{t(drawer.looseEdge ? 'drawer.alignHintLoose' : 'drawer.alignHint')}</p>
         </div>
       </Section>
 
@@ -100,8 +98,10 @@ export function DrawerPanel({ drawer, stack, plan, onDrawer, onStack }: DrawerPa
       </details>
 
       <Section title={t('drawer.result')}>
-        <DrawerResults plan={plan} stack={stack} />
+        <DrawerResults drawer={drawer} plan={plan} stack={stack} />
       </Section>
+
+      <CostSection cost={cost} onChange={onCost} jobFor={jobFor} fixedQuantity />
     </>
   );
 }

@@ -1,7 +1,7 @@
 import type { DrawerView, Parts } from '../../hooks/useParts';
 import type { Settings } from '../../lib/settings';
 import type { Palette } from './palette';
-import { centredScene, drawerScene, printScene } from './scenes';
+import { centredScene, drawerScene, insertScene, printScene } from './scenes';
 import type { Scene } from '../stage/types';
 
 /** The scene for whatever part is on show, or null while it cannot be drawn. */
@@ -9,6 +9,8 @@ export function sceneFor(settings: Settings, parts: Parts, view: DrawerView, pal
   switch (settings.part) {
     case 'bin':
       return parts.bin?.ok ? centredScene('bin', parts.bin.value, [settings.bin.unitsX, settings.bin.unitsY], palette) : null;
+    case 'insert':
+      return parts.insert?.ok ? insertScene(parts.insert.value, settings.insert.unitsX, palette) : null;
     case 'handle':
       return parts.handle?.ok ? centredScene('handle', parts.handle.value, [settings.handle.unitsX, 1], palette) : null;
     case 'drawer': {
@@ -23,6 +25,7 @@ export function sceneFor(settings: Settings, parts: Parts, view: DrawerView, pal
 export function failureOf(settings: Settings, parts: Parts, view: DrawerView): string | null {
   const built = {
     bin: parts.bin,
+    insert: parts.insert,
     handle: parts.handle,
     drawer: view === 'print' ? (parts.print ?? parts.tiles) : parts.tiles,
   }[settings.part];

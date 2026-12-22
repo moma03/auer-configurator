@@ -17,6 +17,7 @@ export function PartSwitch({ value, onChange }: PartSwitchProps) {
       onChange={onChange}
       options={[
         { value: 'bin', label: t('part.bin') },
+        { value: 'insert', label: t('part.insert') },
         { value: 'drawer', label: t('part.drawer') },
         { value: 'handle', label: t('part.handle') },
       ]}

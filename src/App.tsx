@@ -6,12 +6,14 @@ import { useParts, type DrawerView } from './hooks/useParts';
 import { BinBar } from './components/bars/BinBar';
 import { DrawerBar } from './components/bars/DrawerBar';
 import { HandleBar } from './components/bars/HandleBar';
+import { InsertBar } from './components/bars/InsertBar';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { NoticeDialog } from './components/NoticeDialog';
 import { BinPanel } from './components/panels/BinPanel';
 import { DrawerPanel } from './components/panels/DrawerPanel';
 import { HandlePanel } from './components/panels/HandlePanel';
+import { InsertPanel } from './components/panels/InsertPanel';
 import { PartSwitch } from './components/panels/PartSwitch';
 import { usePalette } from './components/preview/palette';
 import { Preview } from './components/preview/Preview';
@@ -67,6 +69,7 @@ export default function App() {
   const update = (patch: Partial<Settings>) => setSettings((s) => ({ ...s, ...patch }));
   const bed = shown.drawer.bed;
   const notice = useNotice();
+  const costs = { cost: settings.cost, onCost: (cost: Settings['cost']) => update({ cost }) };
 
   return (
     <div className="wide:flex wide:h-dvh">
@@ -85,24 +88,30 @@ export default function App() {
           <PartSwitch value={settings.part} onChange={(part) => update({ part })} />
           <div>
             {settings.part === 'bin' && (
-              <BinPanel bin={settings.bin} onChange={(bin) => update({ bin })} mesh={parts.bin} bed={bed} />
+              <BinPanel bin={settings.bin} onChange={(bin) => update({ bin })} mesh={parts.bin} tabVolume={parts.tabVolume} built={shown.bin} bed={bed} {...costs} />
+            )}
+            {settings.part === 'insert' && (
+              <InsertPanel insert={settings.insert} onChange={(insert) => update({ insert })} meshes={parts.insert} bed={bed} {...costs} />
             )}
             {settings.part === 'drawer' && (
               <DrawerPanel
                 drawer={settings.drawer}
                 stack={settings.stack}
                 plan={parts.plan}
+                tiles={parts.tiles}
+                {...costs}
                 onDrawer={(drawer) => update({ drawer })}
                 onStack={(stack) => update({ stack })}
               />
             )}
             {settings.part === 'handle' && (
-              <HandlePanel handle={settings.handle} onChange={(handle) => update({ handle })} mesh={parts.handle} bed={bed} />
+              <HandlePanel handle={settings.handle} onChange={(handle) => update({ handle })} mesh={parts.handle} bed={bed} {...costs} />
             )}
           </div>
         </div>
         <Footer onNotice={notice.show} />
-        {settings.part === 'bin' && <BinBar bin={shown.bin} mesh={parts.bin} stale={stale} />}
+        {settings.part === 'bin' && <BinBar bin={shown.bin} mesh={parts.bin} tabVolume={parts.tabVolume} stale={stale} />}
+        {settings.part === 'insert' && <InsertBar insert={shown.insert} meshes={parts.insert} stale={stale} />}
         {settings.part === 'drawer' && <DrawerBar drawer={shown.drawer} stack={shown.stack} plan={parts.plan} disabled={stale} />}
         {settings.part === 'handle' && <HandleBar handle={shown.handle} mesh={parts.handle} stale={stale} />}
       </div>

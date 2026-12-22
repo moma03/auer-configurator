@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { useDownload } from '../../hooks/useDownload';
 import { useNumberFormat } from '../../i18n/format';
+import { planProblem, planSummary } from '../../i18n/plan';
 import { drawerReadme } from '../../i18n/readme';
 import type { DrawerParams, PlanResult } from '../../lib/drawer/plan';
 import type { StackParams } from '../../lib/drawer/stack';
@@ -20,12 +21,7 @@ export function DrawerBar({ drawer, stack, plan, disabled }: DrawerBarProps) {
   const { busy, error, run } = useDownload();
 
   const ok = plan?.ok ? plan.plan : null;
-  const tiles = ok ? ok.groups.reduce((n, g) => n + g.placements.length, 0) : 0;
-  const summary = ok
-    ? `${t('drawer.cells', { x: fmt(ok.cellsX), y: fmt(ok.cellsY) })} · ${t('drawer.tilesCount', { count: tiles })}`
-    : plan && !plan.ok
-      ? t(plan.reason === 'drawer-too-small' ? 'drawer.tooSmall' : 'drawer.bedTooSmall')
-      : '';
+  const summary = !plan ? '' : plan.ok ? planSummary(t, fmt, plan.plan) : planProblem(t, plan, drawer.drawers.length);
 
   return (
     <DownloadBar

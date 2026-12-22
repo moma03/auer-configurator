@@ -32,6 +32,22 @@ Goals, in order: fewest tiles, fewest *different* tiles, similar sizes.
 4. Tiles equal after a 180° turn count as one part. With a centred grid, opposite
    corners become the same part.
 
+### Several drawers
+
+All drawers are planned together, because tiles that are equal across drawers
+end up in the same stack. Every drawer lists its layouts with the fewest tiles,
+and one layout per drawer is picked so that the total of *different* tiles is
+smallest. Each drawer in turn sets the tone, the others adapt, then single
+drawers are improved until nothing changes; this is a heuristic, not a proof of
+the optimum. No drawer gets extra tiles for the sake of sharing.
+
+With the frame built into the tiles this shares next to nothing: the leftover
+differs from drawer to drawer, so every edge tile does too. Hence the option of a
+loose edge (`strip.ts`): tiles end at the last cell and depend on their cell
+counts only, and the leftover is filled with separate strips. It is switched on
+with the second drawer. Strips are solid up to 10 wide and ladders above that;
+below 1.5 the space stays empty. Strips narrower than 10 are never stacked.
+
 ## Joints
 
 Dovetails every 26 mm, 3.5 deep, 0.15 clearance, pushed together from above.
@@ -68,8 +84,8 @@ Identical tiles are printed on top of each other in one job.
 - **Other material:** the gap is filled with a layer that does not stick, such as
   PETG between PLA. It comes as a second STL in the same position.
 
-Only identical tiles are stacked. Different ones would leave borders hanging over
-open windows.
+Only identical tiles are stacked, so every tile is supported everywhere. Even a
+smaller tile on a larger one would leave its borders hanging over open windows.
 
 Not verified on a print: joint clearance, and how well stacks separate, and the screw
 mounts.

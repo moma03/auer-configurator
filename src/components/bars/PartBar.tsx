@@ -10,13 +10,15 @@ interface PartBarProps {
   /** Builds the main file; null while nothing can be downloaded yet. */
   make: (() => ExportFile) | null;
   /** Offer the four press-in feet as a second download. */
-  feet: boolean;
+  feet?: boolean;
+  /** Any other second download. */
+  extra?: { label: string; make: () => ExportFile } | null;
 }
 
 const FEET_PER_PART = 4;
 
 /** Download bar for a single STL part, with the feet as an optional second file. */
-export function PartBar({ summary, label, make, feet }: PartBarProps) {
+export function PartBar({ summary, label, make, feet, extra }: PartBarProps) {
   const { t } = useTranslation();
   const { busy, error, run } = useDownload();
   return (
@@ -32,7 +34,7 @@ export function PartBar({ summary, label, make, feet }: PartBarProps) {
               label: t('download.feet', { count: FEET_PER_PART }),
               onClick: () => void run(() => feetFile(buildFeet(1), FEET_PER_PART)),
             }
-          : null
+          : extra ? { label: extra.label, onClick: () => void run(extra.make) } : null
       }
     />
   );

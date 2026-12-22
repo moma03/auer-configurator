@@ -13,3 +13,13 @@ export function useNumberFormat() {
 }
 
 export type NumberFormat = ReturnType<typeof useNumberFormat>;
+
+/** Euros in the style of the current language: 0,63 € or €0.63. */
+export function useMoneyFormat() {
+  const { i18n } = useTranslation();
+  const language = i18n.language;
+  return useCallback(
+    (value: number) => new Intl.NumberFormat(language, { style: 'currency', currency: 'EUR' }).format(value),
+    [language],
+  );
+}

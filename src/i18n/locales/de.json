@@ -8,7 +8,8 @@
     "label": "Teil",
     "bin": "Box",
     "drawer": "Schubladenraster",
-    "handle": "Griff"
+    "handle": "Griff",
+    "insert": "Lasche"
   },
   "section": {
     "size": "Größe",
@@ -41,6 +42,17 @@
       "right": "Rechts"
     },
     "tabLength": "Länge der Lasche in mm"
+  },
+  "insert": {
+    "hint": "Zum Nachrüsten gekaufter Auer-Einsatzkästen in voller Höhe. Die Lasche wird innen an die Wand geklebt, die Boxen bleiben stapelbar.",
+    "width": "Breite der Boxwand",
+    "full": "Über die ganze Breite",
+    "size": "Lasche",
+    "mounting": "Montage",
+    "stepPrint": "Ohne Stützen drucken, die Etikettenfläche liegt auf dem Druckbett.",
+    "stepGauge": "Die beiden Montagelehren über den Rand der Box hängen. Ihre Unterkante gibt die richtige Höhe vor.",
+    "stepGlue": "Klebeflächen anrauen und entfetten, dann die Lasche mit Sekunden- oder Epoxidkleber bis an die Lehren schieben und andrücken.",
+    "stepTest": "Vor einer größeren Menge eine einzelne Lasche drucken und Passform und Halt prüfen."
   },
   "facts": {
     "title": "Maße",
@@ -94,7 +106,7 @@
     "bedWidth": "Druckbettbreite in mm",
     "bedDepth": "Druckbetttiefe in mm",
     "stack": "Gestapelt drucken",
-    "stackHint": "Gleiche Kacheln werden übereinander in einem Auftrag gedruckt und danach auseinandergebrochen.",
+    "stackHint": "Nur genau gleiche Kacheln liegen übereinander, auch aus verschiedenen Schubladen. So liegt jede Kachel überall auf und nichts muss frei überbrückt werden. Nach dem Druck werden sie auseinandergebrochen.",
     "separation": "Trennung",
     "separations": {
       "gap": "Leere Schicht",
@@ -117,9 +129,26 @@
     "printEntry": "{{times}} × {{tiles}}",
     "tilesCount_one": "{{count}} Kachel",
     "tilesCount_other": "{{count}} Kacheln",
-    "turned": "Die Kacheln passen nur um 90° gedreht auf das Druckbett und müssen im Slicer gedreht werden.",
+    "turned": "Nur um 90° gedreht auf dem Druckbett möglich, im Slicer drehen: {{list}}",
     "tooSmall": "Die Schublade ist zu klein für eine einzige Zelle von 52 mm.",
-    "bedTooSmall": "Das Druckbett ist zu klein für eine einzelne Zelle."
+    "bedTooSmall": "Das Druckbett ist zu klein für eine einzelne Zelle.",
+    "numbered": "Schublade {{number}}",
+    "count": "Anzahl gleicher Schubladen",
+    "add": "Weitere Schublade",
+    "remove": "{{name}} entfernen",
+    "size": "{{width}} × {{depth}} mm",
+    "sizeTimes": "{{count}} × {{width}} × {{depth}} mm",
+    "gridSize": "Raster",
+    "drawersCount_one": "{{count}} Schublade",
+    "drawersCount_other": "{{count}} Schubladen",
+    "differentCount_one": "{{count}} Form",
+    "differentCount_other": "{{count}} Formen",
+    "usedIn": "in {{list}}",
+    "alignHintLoose": "Wohin der übrige Platz geht.",
+    "looseEdge": "Rand als lose Leisten",
+    "looseEdgeHint": "Füllt den Restplatz mit eigenen Leisten statt mit breiteren Kacheln. Dadurch passen gleiche Kacheln in verschieden große Schubladen und lassen sich zusammen stapeln.",
+    "stripsCount_one": "{{count}} Leiste",
+    "stripsCount_other": "{{count}} Leisten"
   },
   "handle": {
     "width": "Breite",
@@ -136,7 +165,9 @@
     "drawer": "Alle Kacheln herunterladen (ZIP)",
     "feet": "{{count}} Füße herunterladen (STL)",
     "busy": "Wird vorbereitet …",
-    "failed": "Die Datei konnte nicht erstellt werden: {{message}}"
+    "failed": "Die Datei konnte nicht erstellt werden: {{message}}",
+    "insert": "Lasche herunterladen (STL)",
+    "gauges": "2 Lehren herunterladen (STL)"
   },
   "stage": {
     "label": "3D-Vorschau",
@@ -153,13 +184,13 @@
     "author": "moritz-manegold.de"
   },
   "readme": {
-    "title": "Schubladenraster {{width}} × {{depth}} mm für Auer-Einsatzkästen",
-    "summary": "Das Raster hat {{x}} × {{y}} Zellen in {{tiles}} Kacheln und lässt {{play}} mm Spiel in der Schublade.",
+    "title": "Schubladenraster für Auer-Einsatzkästen",
+    "summary": "Zu drucken sind insgesamt {{tiles}} Kacheln in {{different}} verschiedenen Formen. In jeder Schublade bleiben {{play}} mm Spiel.",
     "files": "Dateien",
     "fileTile": "tile-<Buchstabe>-print<n>x.stl: ein Druck einer Kachel. <n> ist die Anzahl der nötigen Drucke.",
     "fileStack": "tile-<Buchstabe>-stack<k>-print<n>x.stl: dasselbe mit <k> gleichen Kacheln, die in einem Druck übereinander stehen.",
     "fileInterface": "…-interface.stl: die Trennschichten, zu drucken im zweiten Material.",
-    "tiles": "Kacheln",
+    "tiles": "Teile",
     "tileLine": "{{label}}: {{count}} × ({{width}} × {{depth}} mm), Drucke: {{list}}",
     "layout": "Anordnung von oben gesehen, hintere Reihe zuerst. Ein Buchstabe mit ' ist die um 180° gedrehte Kachel.",
     "stackGap": "Gestapelte Kacheln trennt ein Abstand von {{gap}} mm. Bei einer Schichthöhe von {{gap}} mm bleibt genau eine Schicht leer. Die Kacheln haften dann kaum aneinander und lassen sich nach dem Druck auseinanderbrechen.",
@@ -167,11 +198,52 @@
     "single": "Jede Kachel wird einzeln gedruckt.",
     "noSupports": "Die Kacheln werden flach und ohne Stützstrukturen gedruckt.",
     "screws": "Je Kachel sind vier Löcher für Senkkopfschrauben mit 3,5 mm vorgesehen. Die Schraubenlänge richtet sich nach der Dicke des Schubladenbodens: Im Raster stecken davon etwa {{height}} mm.",
-    "test": "Vor dem Druck aller Kacheln empfiehlt sich eine einzelne Testkachel zum Anprobieren in der Schublade. Die Maße stammen aus vermessenen Modellen."
+    "test": "Vor dem Druck aller Kacheln empfiehlt sich eine einzelne Testkachel zum Anprobieren in der Schublade. Die Maße stammen aus vermessenen Modellen.",
+    "fileStrip": "strip-R<n>-…stl: Leisten für den Rand zwischen Raster und Schubladenwand.",
+    "strips": "Die Leisten werden lose zwischen Raster und Schubladenwand gelegt: vorn und hinten über die ganze Breite, an den Seiten dazwischen."
   },
   "notice": {
     "title": "Hinweis",
     "text": "Dieses Projekt ist nicht mit Auer Packaging verbunden. Die Maße stammen aus vermessenen Modellen. Vor größeren Drucken empfiehlt sich ein Testteil.",
     "close": "Verstanden"
+  },
+  "cost": {
+    "title": "Kosten",
+    "hint": "Geschätzt für PLA mit 0,2 mm Schichthöhe. Der Slicer kann abweichen.",
+    "quantity": "Stückzahl",
+    "filament": "Filament in € pro kg",
+    "electricity": "Strom in € pro kWh",
+    "watts": "Leistung in Watt",
+    "speed": "Drucktempo in %",
+    "wear": "Verschleiß in € pro Stunde",
+    "surcharge": "Farbaufschlag bei Auer in € pro Stück",
+    "rowFilament": "Filament, {{grams}} g",
+    "rowElectricity": "Strom, {{kwh}} kWh",
+    "rowWear": "Verschleiß",
+    "rowTotal": "Gesamt",
+    "rowEach": "Pro Stück",
+    "rowTime_one": "Druckzeit, {{count}} Druck",
+    "rowTime_other": "Druckzeit, {{count}} Drucke",
+    "minutes": "etwa {{minutes}} min",
+    "hours": "etwa {{hours}} h {{minutes}} min",
+    "assumptions": "Annahmen anpassen",
+    "assumptionsHint": "100 % Drucktempo entspricht einem Bambu Lab P1S im Standardprofil, ein A1 braucht für einzelne kleine Teile etwas länger. 100 W sind ein typischer Mittelwert für PLA. Fehldrucke und Arbeitszeit sind nicht enthalten.",
+    "surchargeHint": "Die sechs Standardfarben kosten im Auer-Shop gleich viel. Für andere Farben lässt sich der Aufschlag hier eintragen."
+  },
+  "shop": {
+    "title": "Stattdessen bei Auer bestellen",
+    "notSold": "Diese Größe gibt es bei Auer nicht als Einsatzkasten.",
+    "goods": "{{quantity}} × {{article}} zu {{price}}",
+    "shipping": "Versand",
+    "free": "kostenlos",
+    "orderWins": "Bestellen ist {{amount}} günstiger und spart {{time}} Druckzeit.",
+    "printWins": "Drucken ist {{amount}} günstiger, dauert aber {{time}}.",
+    "orderFrom": "Ab {{quantity}} Stück ist Bestellen günstiger.",
+    "orderAlways": "Bestellen ist bei jeder Stückzahl günstiger.",
+    "printAlways": "Mit diesen Annahmen bleibt Drucken bei jeder Stückzahl günstiger.",
+    "perHour": "Die Ersparnis entspricht {{amount}} pro Stunde Druckzeit.",
+    "differs": "Das Original ist inklusive Füßen 63 mm hoch und hat keine Lasche.",
+    "source": "Preise für Privatkunden in Deutschland inkl. MwSt., Stand {{date}}. Versandkostenfrei ab {{free}}. Je nach Bestellumfang kann der Versand abweichen.",
+    "link": "Zum Auer-Shop"
   }
 }

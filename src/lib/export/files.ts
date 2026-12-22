@@ -1,8 +1,9 @@
 import { strToU8, zipSync } from 'fflate';
-import type { DrawerParams, DrawerPlan } from '../drawer/plan';
-import { buildTilePrint, printsFor, type StackParams } from '../drawer/stack';
+import { isStrip, piecesOf, type DrawerParams, type GridPlan } from '../drawer/plan';
+import { buildTilePrint, printsOf, type StackParams } from '../drawer/stack';
 import type { PartMesh } from '../geometry/kernel';
 import type { BinParams } from '../parts/bin';
+import { insertSize, type InsertParams } from '../parts/insert';
 import type { HandleParams } from '../parts/handle';
 import { toStl } from './stl';
 
@@ -24,27 +25,33 @@ export const binFile = (p: BinParams, mesh: PartMesh) =>
 export const handleFile = (p: HandleParams, mesh: PartMesh) =>
   stlFile(`auer-handle-${num(p.unitsX)}x1-h${num(p.height)}`, mesh);
 
+export const insertFile = (p: InsertParams, mesh: PartMesh) =>
+  stlFile(`auer-pull-tab-${num(insertSize(p).length)}mm-label${num(p.labelWidth)}`, mesh);
+
+export const gaugesFile = (mesh: PartMesh) => stlFile('auer-pull-tab-gauges-x2', mesh);
+
 export const feetFile = (mesh: PartMesh, count: number) => stlFile(`auer-feet-x${count}`, mesh);
 
 /**
- * Everything needed to print one drawer: an STL per distinct print plus
+ * Everything needed to print the grids: an STL per distinct print plus
  * `readme`, the caller's (translated) printing notes. Equal prints are listed
  * once, with the number of times to print them in the file name.
  */
-export function drawerZip(p: DrawerParams, plan: DrawerPlan, stack: StackParams, readme: string): ExportFile {
+export function drawerZip(p: DrawerParams, plan: GridPlan, stack: StackParams, readme: string): ExportFile {
   const entries: Record<string, Uint8Array> = { 'README.txt': strToU8(readme) };
-  for (const group of plan.groups) {
+  for (const group of piecesOf(plan)) {
     const counts = new Map<number, number>();
-    for (const tiles of printsFor(group.placements.length, stack)) counts.set(tiles, (counts.get(tiles) ?? 0) + 1);
+    for (const tiles of printsOf(group, stack)) counts.set(tiles, (counts.get(tiles) ?? 0) + 1);
     for (const [tiles, times] of counts) {
       const print = buildTilePrint(group, p, tiles, stack);
-      const name = `tile-${group.label}${tiles > 1 ? `-stack${tiles}` : ''}-print${times}x`;
+      const name = `${isStrip(group.shape) ? 'strip' : 'tile'}-${group.label}${tiles > 1 ? `-stack${tiles}` : ''}-print${times}x`;
       entries[`${name}.stl`] = toStl(print.tiles);
       if (print.interface) entries[`${name}-interface.stl`] = toStl(print.interface);
     }
   }
+  const [first, ...others] = p.drawers;
   return {
-    name: `auer-drawer-${num(p.width)}x${num(p.depth)}.zip`,
+    name: others.length ? `auer-drawers-${p.drawers.length}-sizes.zip` : `auer-drawer-${num(first.width)}x${num(first.depth)}.zip`,
     data: new Uint8Array(zipSync(entries, { level: 6 })),
     type: 'application/zip',
   };

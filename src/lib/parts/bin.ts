@@ -29,7 +29,7 @@ export const BIN_LIMITS = {
   tabLength: { min: 15 },
 } as const;
 
-const TAB = {
+export const TAB = {
   thickness: 1.2,
   /**
    * Underside, in degrees from the vertical. Flatter grips better; at 60 and

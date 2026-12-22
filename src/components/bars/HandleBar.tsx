@@ -4,7 +4,7 @@ import { useNumberFormat } from '../../i18n/format';
 import { handleFile } from '../../lib/export/files';
 import type { PartMesh } from '../../lib/geometry/kernel';
 import type { HandleParams } from '../../lib/parts/handle';
-import { weightInGrams } from '../panels/fits';
+import { pieceGrams } from '../../lib/cost';
 import { PartBar } from './PartBar';
 
 interface HandleBarProps {
@@ -20,7 +20,7 @@ export function HandleBar({ handle, mesh, stale }: HandleBarProps) {
   // Measured: the base is narrower than its cell, unlike the rim of a bin.
   const [width, depth, height] = built ? built.max.map((max, axis) => fmt(max - built.min[axis])) : [];
   const summary = built
-    ? `${t('facts.size', { width, depth, height })} · ${t('facts.grams', { value: fmt(weightInGrams(built.volume), 0) })}`
+    ? `${t('facts.size', { width, depth, height })} · ${t('facts.grams', { value: fmt(pieceGrams({ kind: 'handle', volume: built.volume }), 0) })}`
     : '';
   const ready = stale ? null : built;
   return (

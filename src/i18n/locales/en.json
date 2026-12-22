@@ -8,7 +8,8 @@
     "label": "Part",
     "bin": "Bin",
     "drawer": "Drawer grid",
-    "handle": "Handle"
+    "handle": "Handle",
+    "insert": "Tab"
   },
   "section": {
     "size": "Size",
@@ -41,6 +42,17 @@
       "right": "Right"
     },
     "tabLength": "Tab length in mm"
+  },
+  "insert": {
+    "hint": "For upgrading full-height insert boxes bought from Auer. The tab is glued to the inside of the wall, and the boxes still stack.",
+    "width": "Width of the box wall",
+    "full": "Across the full width",
+    "size": "Tab",
+    "mounting": "Mounting",
+    "stepPrint": "Print without supports, with the label surface on the bed.",
+    "stepGauge": "Hang the two mounting gauges over the rim of the box. Their lower edge sets the right height.",
+    "stepGlue": "Roughen and degrease both surfaces, then push the tab up against the gauges with superglue or epoxy and press it on.",
+    "stepTest": "Before making many, print a single tab and check its fit and hold."
   },
   "facts": {
     "title": "Dimensions",
@@ -94,7 +106,7 @@
     "bedWidth": "Bed width in mm",
     "bedDepth": "Bed depth in mm",
     "stack": "Stacked printing",
-    "stackHint": "Identical tiles are printed on top of each other in one job and snapped apart afterwards.",
+    "stackHint": "Only identical tiles are stacked, also across drawers. Every tile is fully supported by the one below, with nothing to bridge. They are snapped apart after printing.",
     "separation": "Separation",
     "separations": {
       "gap": "Empty layer",
@@ -117,9 +129,26 @@
     "printEntry": "{{times}} × {{tiles}}",
     "tilesCount_one": "{{count}} tile",
     "tilesCount_other": "{{count}} tiles",
-    "turned": "The tiles only fit the bed when turned by 90° in the slicer.",
+    "turned": "These only fit the bed when turned by 90° in the slicer: {{list}}",
     "tooSmall": "The drawer is too small for even one cell of 52 mm.",
-    "bedTooSmall": "The print bed is too small for a single cell."
+    "bedTooSmall": "The print bed is too small for a single cell.",
+    "numbered": "Drawer {{number}}",
+    "count": "Number of equal drawers",
+    "add": "Another drawer",
+    "remove": "Remove {{name}}",
+    "size": "{{width}} × {{depth}} mm",
+    "sizeTimes": "{{count}} × {{width}} × {{depth}} mm",
+    "gridSize": "Grid",
+    "drawersCount_one": "{{count}} drawer",
+    "drawersCount_other": "{{count}} drawers",
+    "differentCount_one": "{{count}} shape",
+    "differentCount_other": "{{count}} shapes",
+    "usedIn": "in {{list}}",
+    "alignHintLoose": "Where the leftover space goes.",
+    "looseEdge": "Edge as loose strips",
+    "looseEdgeHint": "Fills the leftover space with separate strips instead of wider tiles. Drawers of different sizes can then share the same tiles in one stack.",
+    "stripsCount_one": "{{count}} strip",
+    "stripsCount_other": "{{count}} strips"
   },
   "handle": {
     "width": "Width",
@@ -136,7 +165,9 @@
     "drawer": "Download all tiles (ZIP)",
     "feet": "Download {{count}} feet (STL)",
     "busy": "Preparing…",
-    "failed": "The file could not be created: {{message}}"
+    "failed": "The file could not be created: {{message}}",
+    "insert": "Download tab (STL)",
+    "gauges": "Download 2 gauges (STL)"
   },
   "stage": {
     "label": "3D preview",
@@ -153,13 +184,13 @@
     "author": "moritz-manegold.de"
   },
   "readme": {
-    "title": "Drawer grid {{width}} × {{depth}} mm for Auer insert boxes",
-    "summary": "The grid has {{x}} × {{y}} cells in {{tiles}} tiles and leaves {{play}} mm of play in the drawer.",
+    "title": "Drawer grids for Auer insert boxes",
+    "summary": "There are {{tiles}} tiles to print in {{different}} different shapes. Every drawer keeps {{play}} mm of play.",
     "files": "Files",
     "fileTile": "tile-<letter>-print<n>x.stl: one print of a tile. <n> is how many times to print it.",
     "fileStack": "tile-<letter>-stack<k>-print<n>x.stl: the same with <k> identical tiles stacked in one print.",
     "fileInterface": "…-interface.stl: the separating layers; print them in the second material.",
-    "tiles": "Tiles",
+    "tiles": "Pieces",
     "tileLine": "{{label}}: {{count}} × ({{width}} × {{depth}} mm), prints: {{list}}",
     "layout": "Layout, seen from above, back row first. A letter with ' is the tile turned by 180°.",
     "stackGap": "Stacked tiles are separated by a gap of {{gap}} mm. At a layer height of {{gap}} mm exactly one layer stays empty, so the tiles barely bond and snap apart after printing.",
@@ -167,11 +198,52 @@
     "single": "Every tile is printed on its own.",
     "noSupports": "No supports are needed. Print the tiles flat.",
     "screws": "Every tile has four holes for 3.5 mm countersunk screws. The right length depends on the drawer floor: about {{height}} mm of the screw sit in the grid.",
-    "test": "Print one tile as a test first and try it in the drawer. Dimensions were measured from models."
+    "test": "Print one tile as a test first and try it in the drawer. Dimensions were measured from models.",
+    "fileStrip": "strip-R<n>-…stl: strips for the edge between grid and drawer wall.",
+    "strips": "The strips lie loose between grid and drawer wall: front and back over the full width, the sides between them."
   },
   "notice": {
     "title": "Please note",
     "text": "This project is not affiliated with Auer Packaging. The dimensions were measured from models. A test piece is recommended before larger prints.",
     "close": "Got it"
+  },
+  "cost": {
+    "title": "Costs",
+    "hint": "Estimated for PLA at a layer height of 0.2 mm. The slicer may differ.",
+    "quantity": "Quantity",
+    "filament": "Filament in € per kg",
+    "electricity": "Power in € per kWh",
+    "watts": "Power draw in watts",
+    "speed": "Print speed in %",
+    "wear": "Wear in € per hour",
+    "surcharge": "Colour surcharge at Auer in € per piece",
+    "rowFilament": "Filament, {{grams}} g",
+    "rowElectricity": "Electricity, {{kwh}} kWh",
+    "rowWear": "Wear",
+    "rowTotal": "Total",
+    "rowEach": "Per piece",
+    "rowTime_one": "Print time, {{count}} print",
+    "rowTime_other": "Print time, {{count}} prints",
+    "minutes": "about {{minutes}} min",
+    "hours": "about {{hours}} h {{minutes}} min",
+    "assumptions": "Adjust assumptions",
+    "assumptionsHint": "A print speed of 100% matches a Bambu Lab P1S with its standard profile; an A1 takes a little longer for single small parts. 100 W is a typical average for PLA. Failed prints and labour are not included.",
+    "surchargeHint": "The six standard colours cost the same in the Auer shop. For other colours, the surcharge can be entered here."
+  },
+  "shop": {
+    "title": "Ordering from Auer instead",
+    "notSold": "Auer does not sell an insert box of this size.",
+    "goods": "{{quantity}} × {{article}} at {{price}}",
+    "shipping": "Shipping",
+    "free": "free",
+    "orderWins": "Ordering is {{amount}} cheaper and saves a print time of {{time}}.",
+    "printWins": "Printing is {{amount}} cheaper but takes {{time}}.",
+    "orderFrom": "From {{quantity}} pieces on, ordering is cheaper.",
+    "orderAlways": "Ordering is cheaper for any quantity.",
+    "printAlways": "With these assumptions, printing stays cheaper for any quantity.",
+    "perHour": "The saving comes to {{amount}} per hour of print time.",
+    "differs": "The original is 63 mm high including its feet and has no tab.",
+    "source": "Prices for private customers in Germany including VAT, as of {{date}}. Free shipping from {{free}}. Shipping may vary with the size of the order.",
+    "link": "To the Auer shop"
   }
 }

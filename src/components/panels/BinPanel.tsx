@@ -1,9 +1,11 @@
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNumberFormat } from '../../i18n/format';
 import type { Built } from '../../hooks/useParts';
 import { heightForStorey, PITCH } from '../../lib/auer';
 import type { PartMesh } from '../../lib/geometry/kernel';
 import { BIN_LIMITS, binInterior, labelWidthRange, maxTabLength, type BinParams, type TabSpan } from '../../lib/parts/bin';
+import { pieceGrams, pieceJob, type CostParams, type Piece } from '../../lib/cost';
 import { clamp } from '../../lib/settings';
 import { Chips } from '../fields/Chips';
 import { NumberField } from '../fields/NumberField';
@@ -12,13 +14,19 @@ import { Segmented } from '../fields/Segmented';
 import { Stepper } from '../fields/Stepper';
 import { Toggle } from '../fields/Toggle';
 import { Facts } from '../Facts';
-import { fitsBed, weightInGrams } from './fits';
+import { CostSection } from './CostSection';
+import { fitsBed } from './fits';
 
 interface BinPanelProps {
   bin: BinParams;
   onChange: (bin: BinParams) => void;
   mesh: Built<PartMesh> | null;
+  tabVolume: number;
   bed: { width: number; depth: number };
+  /** The bin `mesh` was built from; `bin` runs a moment ahead of it. */
+  built: BinParams;
+  cost: CostParams;
+  onCost: (cost: CostParams) => void;
 }
 
 const STOREYS = [
@@ -31,7 +39,7 @@ const STOREYS = [
 const LABEL_WIDTHS = [9, 12, 18, 24];
 const SPANS: TabSpan[] = ['full', 'left', 'centre', 'right'];
 
-export function BinPanel({ bin, onChange, mesh, bed }: BinPanelProps) {
+export function BinPanel({ bin, onChange, mesh, tabVolume, bed, built, cost, onCost }: BinPanelProps) {
   const { t } = useTranslation();
   const fmt = useNumberFormat();
   const set = (patch: Partial<BinParams>) => onChange({ ...bin, ...patch });
@@ -41,7 +49,15 @@ export function BinPanel({ bin, onChange, mesh, bed }: BinPanelProps) {
   const inside = binInterior(bin);
   const width = bin.unitsX * PITCH;
   const depth = bin.unitsY * PITCH;
-  const grams = mesh?.ok ? fmt(weightInGrams(mesh.value.volume), 0) : '–';
+  const grams = mesh?.ok ? fmt(pieceGrams({ kind: 'bin', volume: mesh.value.volume, tabVolume }), 0) : '–';
+  const jobFor = useMemo(() => {
+    if (!mesh?.ok) return null;
+    const piece = {
+      kind: 'bin', size: [built.unitsX * PITCH, built.unitsY * PITCH], height: built.height,
+      volume: mesh.value.volume, tabVolume, feet: built.footHoles,
+    } satisfies Piece;
+    return (quantity: number) => pieceJob(piece, quantity, bed);
+  }, [mesh, tabVolume, built, bed]);
   const warnings = fitsBed(width, depth, bed) ? [] : [t('bed.warning', { width: fmt(bed.width), depth: fmt(bed.depth) })];
   const tabOn = bin.tab.enabled && range !== null;
 
@@ -160,6 +176,8 @@ export function BinPanel({ bin, onChange, mesh, bed }: BinPanelProps) {
           ]}
         />
       </Section>
+
+      <CostSection cost={cost} onChange={onCost} jobFor={jobFor} bin={built} />
     </>
   );
 }

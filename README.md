@@ -14,7 +14,9 @@ three.js, and exported as STL or ZIP. Nothing is uploaded anywhere.
 | Part | What you configure |
 |---|---|
 | Bin | Footprint in grid units (halves allowed), height, optional label or pull tab with its span and label height (6 to 60 mm) |
-| Drawer grid | Inside size of a drawer, play, alignment, ribs and optional screw holes; the grid is split into tiles that fit the print bed, with the fewest and most similar tiles possible |
+| Pull tab for bought bins | The same tab as a separate part to glue into an original Auer bin, with gauges that set its height |
+| Costs | Filament, electricity and print time for any part; for bins also what ordering the original from Auer costs, shipping included ([how](docs/costs.md)) |
+| Drawer grid | Inside sizes of one or more drawers, play, alignment, ribs and optional screw holes; the grid is split into tiles that fit the print bed, with the fewest and most similar tiles possible |
 | Stacked printing | Identical tiles printed on top of each other in one job, separated by an empty layer or an interface layer, and snapped apart afterwards |
 | Lifting handle | A U-shaped handle on a base the size of one bin, glued into a base plate to lift everything standing on it |
 | Feet | The press-in feet the bins stand on |
@@ -60,7 +62,8 @@ src/
 test/                vitest specs for the parts and the drawer planner
 docs/
 ├── dimensions.md    where the measurements come from
-└── drawer-grid.md   how a drawer is cut into tiles
+├── drawer-grid.md   how a drawer is cut into tiles
+└── costs.md         how cost and print time are estimated
 ```
 
 All lengths are millimetres, Z is up, and parts stand on z = 0 as they are
@@ -68,8 +71,8 @@ printed. WASM objects are not garbage collected, so every part goes through
 `build()` in `kernel.ts`, which frees the intermediates once the mesh is copied
 out.
 
-Background: [docs/dimensions.md](docs/dimensions.md) and
-[docs/drawer-grid.md](docs/drawer-grid.md).
+Background: [docs/dimensions.md](docs/dimensions.md),
+[docs/drawer-grid.md](docs/drawer-grid.md), [docs/costs.md](docs/costs.md).
 
 ## Deployment
 
